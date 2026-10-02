@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roast Battle Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, Roboto, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.6; color: #222; background: #fff; }
+  h1 { font-size: 1.6rem; margin-bottom: 0; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; }
+  .muted { color: #666; }
+</style>
+</head>
+<body>
+<h1>Roast Battle Privacy Policy</h1>
+<p class="muted">Effective date: [DATE OF FIRST RELEASE]</p>
+
+<p>Roast Battle ("the app") lets friends roast each other and has an AI judge pick the winner. This policy explains what the app does with your information.</p>
+
+<h2>Summary</h2>
+<ul>
+  <li>No account or sign-up. The app uses a random anonymous ID.</li>
+  <li>To judge battles, your roasts (text, and your voice recording when you speak a roast) are sent to Google's Gemini AI through Firebase.</li>
+  <li>Challenges you send to friends are stored in our database so your friend can answer them.</li>
+  <li>No ads. We don't sell your data.</li>
+</ul>
+
+<h2>Your roasts and voice</h2>
+<p>When you record a roast, the app records audio only while recording is on. The recording is sent to Google's Gemini API (through Firebase AI Logic) to be turned into text, then deleted from your phone. The text of your roasts is sent to Gemini to be judged. Google processes this data on our behalf under the <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a> and the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. We don't store your voice recordings.</p>
+
+<h2>Challenges</h2>
+<p>When you challenge a friend, we store in Google Cloud Firestore: the challenge code, your display name, your friend's display name (if you typed one), the roasts, the battle language, the AI's verdict, timestamps and both players' random anonymous IDs. Anyone with the challenge link or code can see that battle. Don't put real full names, phone numbers or other personal details in names or roasts.</p>
+<p>Pass-the-phone and Roast-the-AI battles are kept only on your phone (their roasts are still sent to Gemini to be judged).</p>
+
+<h2>Reports and blocking</h2>
+<p>If you report a roast or something the AI said, we store the battle code, the reason, the reported text, the time and the anonymous IDs involved, so we can review it and remove content that breaks the rules. Blocking is stored only on your phone.</p>
+
+<h2>Usage statistics and crash reports</h2>
+<p>If "Share usage and crash reports" is on in Settings (the default), Firebase Analytics and Crashlytics collect app interactions (such as which mode or language was used), crash logs, device model and version, and an app-instance ID. They never include your roasts, voice or names. You can turn this off at any time.</p>
+
+<h2>App security</h2>
+<p>Firebase App Check uses Google Play Integrity to confirm requests come from the genuine app.</p>
+
+<h2>Retention and deletion</h2>
+<p>Challenges are kept so both players can see the result. To have your challenges deleted, email us with the challenge codes (shown in the app). We delete reported content that breaks the rules.</p>
+
+<h2>Children</h2>
+<p>The app is for people aged 16 and over.</p>
+
+<h2>Contact</h2>
+<p>Questions or deletion requests: [YOUR SUPPORT EMAIL]</p>
+</body>
+</html>
