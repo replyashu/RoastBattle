@@ -1,0 +1,112 @@
+<en-US>
+Welcome to Roast Battle! 🔥
+• Roast your friends and let Judge Tadka, the AI judge, pick the winner
+• Challenge friends on WhatsApp, pass the phone, or battle Roastbot solo
+• Speak or type your roast
+• Scores for wit, burn, originality and comeback
+• 12 battle languages, including Hinglish, Bengali, Tamil and Korean
+• Share your verdict card and demand a rematch
+</en-US>
+<en-IN>
+Welcome to Roast Battle! 🔥
+• Roast your friends and let Judge Tadka, the AI judge, pick the winner
+• Challenge friends on WhatsApp, pass the phone, or battle Roastbot solo
+• Speak or type your roast
+• Scores for wit, burn, originality and comeback
+• 12 battle languages, including Hinglish, Bengali, Tamil and Korean
+• Share your verdict card and demand a rematch
+</en-IN>
+<hi-IN>
+Roast Battle में स्वागत है! 🔥
+• दोस्तों को रोस्ट करो, विजेता AI जज Tadka चुनेगा
+• WhatsApp पर चैलेंज भेजो, फ़ोन पास करो या Roastbot से भिड़ो
+• बोलकर या टाइप करके रोस्ट करो
+• हिंग्लिश, हिन्दी, বাংলা समेत 12 भाषाएँ
+• वर्डिक्ट कार्ड शेयर करो और रीमैच माँगो
+</hi-IN>
+<bn-BD>
+Roast Battle-এ স্বাগতম! 🔥
+• বন্ধুদের রোস্ট করো, বিজয়ী বেছে নেবে AI বিচারক Tadka
+• WhatsApp-এ চ্যালেঞ্জ পাঠাও, ফোন পাস করো বা Roastbot-এর সঙ্গে লড়ো
+• বলে বা টাইপ করে রোস্ট করো
+• হিংলিশ, বাংলা, তামিল সহ ১২টি ভাষা
+• ভার্ডিক্ট কার্ড শেয়ার করো আর রিম্যাচ চাও
+</bn-BD>
+<ta-IN>
+Roast Battle-க்கு வரவேற்கிறோம்! 🔥
+• நண்பர்களை ரோஸ்ட் செய்யுங்கள், வெற்றியாளரை AI நீதிபதி Tadka தேர்வு செய்வார்
+• WhatsApp-இல் சவால் அனுப்புங்கள், போனை கைமாற்றுங்கள் அல்லது Roastbot உடன் மோதுங்கள்
+• பேசியோ டைப் செய்தோ ரோஸ்ட் செய்யுங்கள்
+• தமிழ், ஹிங்லிஷ் உட்பட 12 மொழிகள்
+• தீர்ப்பு கார்டைப் பகிர்ந்து மறுபோட்டி கேளுங்கள்
+</ta-IN>
+<te-IN>
+Roast Battle కి స్వాగతం! 🔥
+• స్నేహితులను రోస్ట్ చేయండి, విజేతను AI జడ్జి Tadka ఎంచుకుంటారు
+• WhatsApp లో సవాల్ పంపండి, ఫోన్ పాస్ చేయండి లేదా Roastbot తో పోటీ పడండి
+• మాట్లాడి లేదా టైప్ చేసి రోస్ట్ చేయండి
+• తెలుగు, హింగ్లిష్ సహా 12 భాషలు
+• తీర్పు కార్డ్ షేర్ చేసి రీమ్యాచ్ అడగండి
+</te-IN>
+<mr-IN>
+Roast Battle मध्ये स्वागत आहे! 🔥
+• मित्रांना रोस्ट करा, विजेता AI न्यायाधीश Tadka ठरवतील
+• WhatsApp वर आव्हान पाठवा, फोन पास करा किंवा Roastbot शी भिडा
+• बोलून किंवा टाइप करून रोस्ट करा
+• मराठी, हिंग्लिश सह 12 भाषा
+• निकाल कार्ड शेअर करा आणि रीमॅच मागा
+</mr-IN>
+<de-DE>
+Willkommen bei Roast Battle! 🔥
+• Roaste deine Freunde – Judge Tadka, der KI-Richter, kürt den Sieger
+• Fordere Freunde per WhatsApp heraus, gib das Handy weiter oder tritt solo gegen Roastbot an
+• Roast sprechen oder tippen
+• Punkte für Witz, Treffer, Originalität und Konter
+• 12 Battle-Sprachen, darunter Deutsch, Englisch und Koreanisch
+• Teile deine Urteilskarte und fordere eine Revanche
+</de-DE>
+<fr-FR>
+Bienvenue dans Roast Battle ! 🔥
+• Clashe tes potes et laisse le juge IA Tadka désigner le gagnant
+• Défie tes amis sur WhatsApp, passe le téléphone ou affronte Roastbot en solo
+• Dis ou écris ta vanne
+• Notes pour l'esprit, le punch, l'originalité et la réplique
+• 12 langues, dont le français, l'anglais et le coréen
+• Partage ta carte de verdict et réclame une revanche
+</fr-FR>
+<it-IT>
+Benvenuto in Roast Battle! 🔥
+• Prendi in giro gli amici e lascia che il giudice IA Tadka scelga il vincitore
+• Sfida gli amici su WhatsApp, passa il telefono o affronta Roastbot da solo
+• Pronuncia o scrivi la tua battuta
+• Punteggi per arguzia, colpo, originalità e risposta
+• 12 lingue, tra cui italiano, inglese e coreano
+• Condividi la scheda del verdetto e chiedi la rivincita
+</it-IT>
+<ko-KR>
+Roast Battle에 오신 것을 환영해요! 🔥
+• 친구를 로스트하면 AI 심판 Tadka가 승자를 골라요
+• WhatsApp으로 도전하거나, 폰을 넘기거나, Roastbot과 혼자 대결하세요
+• 말하거나 입력해서 로스트하기
+• 재치, 타격감, 독창성, 반격 점수
+• 한국어, 영어 등 12개 언어 지원
+• 판정 카드를 공유하고 재대결을 신청하세요
+</ko-KR>
+<es-ES>
+¡Bienvenido a Roast Battle! 🔥
+• Rostea a tus amigos y deja que el juez IA Tadka elija al ganador
+• Reta a tus amigos por WhatsApp, pasa el móvil o enfréntate a Roastbot en solitario
+• Di o escribe tu roast
+• Puntos por ingenio, golpe, originalidad y réplica
+• 12 idiomas, entre ellos español, inglés y coreano
+• Comparte tu tarjeta de veredicto y pide la revancha
+</es-ES>
+<es-419>
+¡Bienvenido a Roast Battle! 🔥
+• Rostea a tus amigos y deja que el juez IA Tadka elija al ganador
+• Reta a tus amigos por WhatsApp, pasa el celular o enfréntate a Roastbot en solitario
+• Di o escribe tu roast
+• Puntos por ingenio, golpe, originalidad y réplica
+• 12 idiomas, entre ellos español, inglés y coreano
+• Comparte tu tarjeta de veredicto y pide la revancha
+</es-419>

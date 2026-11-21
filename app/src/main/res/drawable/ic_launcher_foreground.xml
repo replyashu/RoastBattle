@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Not used by the launcher icon any more (see mipmap-anydpi-v26/ic_launcher.xml). -->
+<!-- Flame with a microphone: roast + voice. Safe zone is the central 66dp of 108dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFC93C"
+        android:pathData="M54,22c3,9 13,15 13,28c0,4 -1,7 -3,10c1,-6 -2,-10 -5,-12c0,6 -3,9 -5,10c1,-5 -1,-9 -4,-12c-1,5 -6,8 -6,15c0,3 1,6 3,8c-7,-3 -12,-10 -12,-19c0,-13 13,-17 19,-28z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M48,58h12v14a6,6 0,0 1,-12 0z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:pathData="M43,70a11,11 0,0 0,22 0M54,81v6M47,87h14"/>
+</vector>

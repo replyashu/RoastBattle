@@ -1,0 +1,163 @@
+rules_version = '2';
+
+// Roast Battle. Paste into Firebase console > Firestore Database > Rules and click Publish.
+//
+// battles/{code}: a challenge. Player A creates it with their first roast. Player B (anyone with the link,
+// except A) adds their roast and the AI verdict once. After that nobody can change it.
+// groups/{code} (+ entries): group roasts by invite link (see below).
+// reports/{id}: user reports (players' roasts or the AI's words), write-only from the app; read them in the console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function validRoast(r, side) {
+      return r.keys().hasOnly(['side', 'text', 'round'])
+        && r.side == side
+        && r.text is string && r.text.size() > 0 && r.text.size() <= 400
+        && r.round == 1;
+    }
+
+    function validName(n) { return n is string && n.size() > 0 && n.size() <= 20; }
+
+    function validPlayer(p) {
+      return p is map
+        && p.keys().hasOnly(['wit', 'burn', 'originality', 'comeback', 'comment'])
+        && p.comment is string && p.comment.size() <= 300;
+    }
+
+    // The answering phone writes the AI's verdict; bound its shape and size (a Cloud Function will own it later).
+    function validVerdict(v) {
+      return v is map
+        && v.keys().hasOnly(['winner', 'a', 'b', 'speech', 'bestLine', 'bestLineBy', 'foul', 'foulReason'])
+        && v.speech is string && v.speech.size() <= 600
+        && v.bestLine is string && v.bestLine.size() <= 400
+        && v.foulReason is string && v.foulReason.size() <= 300
+        && validPlayer(v.a) && validPlayer(v.b);
+    }
+
+    match /battles/{code} {
+      // Anyone signed in who has the code can read that one battle; listing all battles is not allowed.
+      allow get: if signedIn();
+      allow list: if false;
+
+      allow create: if signedIn()
+        && code.size() == 6
+        && request.resource.data.keys().hasOnly(['mode', 'lang', 'nameA', 'nameB', 'uidA', 'uidB', 'roasts',
+                                                 'verdict', 'status', 'created', 'createdAt'])
+        && request.resource.data.mode == 'CHALLENGE'
+        && request.resource.data.lang is string && request.resource.data.lang.size() <= 10
+        && request.resource.data.uidA == request.auth.uid
+        && request.resource.data.uidB == null
+        && request.resource.data.verdict == null
+        && request.resource.data.status == 'open'
+        && validName(request.resource.data.nameA)
+        && request.resource.data.nameB is string && request.resource.data.nameB.size() <= 20
+        && request.resource.data.roasts is list
+        && request.resource.data.roasts.size() == 1
+        && validRoast(request.resource.data.roasts[0], 'A')
+        && request.resource.data.createdAt == request.time;
+
+      // B answers once: adds their roast and the verdict. A can't answer their own challenge.
+      allow update: if signedIn()
+        && resource.data.status == 'open'
+        && request.auth.uid != resource.data.uidA
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['nameB', 'uidB', 'roasts', 'verdict', 'status', 'judgedAt'])
+        && request.resource.data.status == 'judged'
+        && request.resource.data.uidB == request.auth.uid
+        && validName(request.resource.data.nameB)
+        && request.resource.data.roasts.size() == 2
+        && request.resource.data.roasts[0] == resource.data.roasts[0]
+        && validRoast(request.resource.data.roasts[1], 'B')
+        && validVerdict(request.resource.data.verdict)
+        && request.resource.data.judgedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // groups/{code}: a group roast by invite (3 to 6 friends). The host creates it; each friend adds one entry
+    // (doc id = their uid) while it's open; anyone who has joined can write the judged result once.
+    function validGroupResult(p) {
+      return p is map
+        && p.keys().hasOnly(['wit', 'burn', 'originality', 'comeback', 'comment'])
+        && p.comment is string && p.comment.size() <= 300;
+    }
+
+    function validGroupVerdict(v) {
+      return v is map
+        && v.keys().hasOnly(['results', 'fouls', 'foulReason', 'bestLine', 'bestLineBy', 'speech'])
+        && v.results is list && v.results.size() >= 3 && v.results.size() <= 6
+        && validGroupResult(v.results[0]) && validGroupResult(v.results[1]) && validGroupResult(v.results[2])
+        && (v.results.size() < 4 || validGroupResult(v.results[3]))
+        && (v.results.size() < 5 || validGroupResult(v.results[4]))
+        && (v.results.size() < 6 || validGroupResult(v.results[5]))
+        && v.fouls is list && v.fouls.size() <= 6
+        && v.foulReason is string && v.foulReason.size() <= 300
+        && v.bestLine is string && v.bestLine.size() <= 400
+        && v.speech is string && v.speech.size() <= 600;
+    }
+
+    match /groups/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+
+      allow create: if signedIn()
+        && code.size() == 6
+        && request.resource.data.keys().hasOnly(['mode', 'lang', 'hostUid', 'hostName', 'size', 'status', 'verdict', 'createdAt'])
+        && request.resource.data.mode == 'ONLINE'
+        && request.resource.data.lang is string && request.resource.data.lang.size() <= 10
+        && request.resource.data.hostUid == request.auth.uid
+        && validName(request.resource.data.hostName)
+        && request.resource.data['size'] is int && request.resource.data['size'] >= 3 && request.resource.data['size'] <= 6
+        && request.resource.data.status == 'open'
+        && request.resource.data.verdict == null
+        && request.resource.data.createdAt == request.time;
+
+      // The judged snapshot, written once by someone who joined.
+      allow update: if signedIn()
+        && resource.data.status == 'open'
+        && exists(/databases/$(database)/documents/groups/$(code)/entries/$(request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['players', 'uids', 'roasts', 'verdict', 'status', 'judgedAt'])
+        && request.resource.data.status == 'judged'
+        && request.resource.data.players is list
+        && request.resource.data.players.size() >= 3 && request.resource.data.players.size() <= 6
+        && request.resource.data.uids is list && request.resource.data.uids.size() == request.resource.data.players.size()
+        && request.auth.uid in request.resource.data.uids
+        && request.resource.data.roasts is list && request.resource.data.roasts.size() <= 12
+        && validGroupVerdict(request.resource.data.verdict)
+        && request.resource.data.judgedAt == request.time;
+
+      allow delete: if false;
+
+      match /entries/{uid} {
+        allow get, list: if signedIn();
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && get(/databases/$(database)/documents/groups/$(code)).data.status == 'open'
+          && request.resource.data.keys().hasOnly(['name', 'text', 'target', 'at'])
+          && validName(request.resource.data.name)
+          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 400
+          && request.resource.data.target is string && request.resource.data.target.size() <= 40
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    match /reports/{id} {
+      allow create: if signedIn()
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.keys().hasOnly(['battle', 'side', 'reportedUid', 'reason', 'text', 'by', 'at'])
+        && request.resource.data.side in ['A', 'B', 'AI']
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 40
+        && request.resource.data.text is string && request.resource.data.text.size() <= 600
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

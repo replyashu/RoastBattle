@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Judge Tadka, the same artwork as the Play Store icon (store/icon-512.png); Play requires them to match. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/rb_brand" />
+    <foreground android:drawable="@mipmap/ic_launcher_judge" />
+</adaptive-icon>

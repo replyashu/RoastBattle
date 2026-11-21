@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.roastbattle.app",
+      "sha256_cert_fingerprints": [
+        "C9:0E:8F:95:C8:72:94:25:61:B0:65:E2:16:10:26:C0:A2:0D:84:9C:79:E9:36:A2:CF:C0:BB:D9:84:20:E2:FB",
+        "FF:E1:92:BB:86:E2:61:90:11:73:46:38:61:7E:A3:53:3C:3D:12:18:FD:F8:7C:ED:59:5F:5C:6B:FC:DF:57:B1"
+      ]
+    }
+  }
+]

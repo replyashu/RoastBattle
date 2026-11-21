@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat parent is required for in-app language switching via AppCompatDelegate.
+         DayNight follows the phone's dark/light setting; enableEdgeToEdge() picks the status bar icon colour. -->
+    <style name="Theme.RoastBattle" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/rb_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

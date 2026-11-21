@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window background before Compose draws; values-night has the dark one. -->
+    <color name="rb_background">#FFFBF7FF</color>
+    <color name="rb_brand">#FFFF3D57</color>
+</resources>

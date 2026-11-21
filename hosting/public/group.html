@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to a group roast 🔥</title>
+<meta property="og:title" content="You're invited to a group roast 🔥">
+<meta property="og:description" content="Join the group, roast your friends, and let Judge Tadka, the AI judge, rank everyone.">
+<meta property="og:image" content="/og.png">
+<meta property="og:type" content="website">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: -apple-system, Roboto, "Segoe UI", sans-serif; background: #16101F; color: #fff;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+  main { max-width: 420px; padding: 32px 16px; }
+  h1 { color: #FF3D57; font-size: 1.9rem; margin: 0 0 8px; }
+  .code { font-size: 2.6rem; font-weight: 900; letter-spacing: .3em; color: #FFC93C; margin: 16px 0; }
+  a.btn { display: inline-block; background: #FF3D57; color: #fff; text-decoration: none; padding: 14px 24px;
+          border-radius: 999px; font-weight: 700; margin-top: 12px; }
+  p { color: #B8AFC9; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🔥 Roast Battle</h1>
+  <p>Your friends started a group roast! Install Roast Battle, add your roast, and let the AI judge rank the whole gang.</p>
+  <div class="code" id="code"></div>
+  <a class="btn" id="play" href="#">Get it on Google Play</a>
+  <p id="hint">Already have the app? Open it, tap Group roast and enter the code above.</p>
+</main>
+<script>
+  // /g/<CODE>: show the group code, and on Android go to the Play Store with the code in the install referrer,
+  // so the app opens this group right after it's installed. (If the app is installed, Android opens it
+  // directly through the verified app link and this page never shows.)
+  var code = (location.pathname.split('/')[2] || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  document.getElementById('code').textContent = code;
+  var referrer = 'utm_source=challenge&utm_medium=link' + (code ? '&utm_content=' + code + '&utm_term=group' : '');
+  var query = 'id=com.roastbattle.app&referrer=' + encodeURIComponent(referrer);
+  var web = 'https://play.google.com/store/apps/details?' + query;
+  // market:// opens the Play Store app itself, which reliably hands the referrer to the new install.
+  var market = 'market://details?' + query;
+  var android = /Android/i.test(navigator.userAgent);
+  document.getElementById('play').href = web; // works even without the Play Store app
+  if (android) setTimeout(function () { location.replace(market); }, 1200);
+</script>
+</body>
+</html>
