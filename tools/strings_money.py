@@ -85,6 +85,25 @@ MONEY = {
         "TalkSticker는 내 목소리를 WhatsApp용 말하는 캐릭터로 바꿔 줘요. 무료.",
         "TalkSticker convierte tu voz en un dibujo que habla para WhatsApp. Gratis.",
     ],
+    "bonus_card_title": ["Want more battles?", "और बैटल चाहिए?", "আরও ব্যাটল চাই?", "இன்னும் போட்டிகள் வேண்டுமா?", "ఇంకా బ్యాటిల్స్ కావాలా?", "आणखी बॅटल हव्यात?",
+                         "Mehr Battles?", "Encore des battles ?", "Vuoi altre battaglie?", "배틀 더 할래요?", "¿Quieres más batallas?"],
+    "bonus_card_body": [
+        "Watch a short ad and get %1$d extra battles today.",
+        "एक छोटा ऐड देखो और आज %1$d बैटल और पाओ।",
+        "একটা ছোট বিজ্ঞাপন দেখো, আজ আরও %1$dটা ব্যাটল পাও।",
+        "ஒரு சிறிய விளம்பரம் பார்த்து இன்று இன்னும் %1$d போட்டிகள் பெறுங்கள்.",
+        "చిన్న యాడ్ చూసి ఈరోజు ఇంకా %1$d బ్యాటిల్స్ పొందండి.",
+        "एक छोटी जाहिरात बघा आणि आज आणखी %1$d बॅटल मिळवा.",
+        "Schau eine kurze Werbung und hol dir heute %1$d Extra-Battles.",
+        "Regarde une courte pub et gagne %1$d battles en plus aujourd'hui.",
+        "Guarda un breve annuncio e ottieni %1$d battaglie extra oggi.",
+        "짧은 광고를 보고 오늘 배틀 %1$d번을 더 받으세요.",
+        "Mira un anuncio corto y gana %1$d batallas extra hoy.",
+    ],
+    "bonus_card_done": ["+%1$d battles added!", "+%1$d बैटल जुड़ गईं!", "+%1$dটা ব্যাটল যোগ হলো!", "+%1$d போட்டிகள் சேர்ந்தன!", "+%1$d బ్యాటిల్స్ జోడించబడ్డాయి!", "+%1$d बॅटल जोडल्या!",
+                        "+%1$d Battles dazu!", "+%1$d battles ajoutées !", "+%1$d battaglie aggiunte!", "배틀 +%1$d번 추가!", "¡+%1$d batallas añadidas!"],
+    "privacy_ad_choices": ["Ad privacy choices", "ऐड प्राइवेसी विकल्प", "বিজ্ঞাপনের প্রাইভেসি বিকল্প", "விளம்பர தனியுரிமை தேர்வுகள்", "యాడ్ ప్రైవసీ ఎంపికలు", "जाहिरात प्रायव्हसी पर्याय",
+                           "Werbe-Datenschutz", "Choix de confidentialité des pubs", "Scelte sulla privacy degli annunci", "광고 개인정보 선택", "Opciones de privacidad de anuncios"],
 }
 
 for _k, _v in MONEY.items():

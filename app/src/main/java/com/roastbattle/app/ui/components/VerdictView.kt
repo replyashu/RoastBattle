@@ -170,6 +170,7 @@ fun VerdictView(
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.replay_judge))
         }
+        BonusBattlesCard(placement = "verdict")
         TalkStickerPromo()
         if (reported) {
             Text(stringResource(R.string.report_sent), color = MaterialTheme.colorScheme.secondary, textAlign = TextAlign.Center)

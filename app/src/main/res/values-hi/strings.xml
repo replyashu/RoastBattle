@@ -167,4 +167,8 @@
     <string name="battles_left">आज %1$d फ्री बैटल बाकी</string>
     <string name="promo_talksticker_title">इस रोस्ट को बोलता बनाओ 🎤</string>
     <string name="promo_talksticker_body">TalkSticker आपकी आवाज़ को WhatsApp के लिए बोलते कार्टून में बदल देता है। फ्री।</string>
+    <string name="bonus_card_title">और बैटल चाहिए?</string>
+    <string name="bonus_card_body">एक छोटा ऐड देखो और आज %1$d बैटल और पाओ।</string>
+    <string name="bonus_card_done">+%1$d बैटल जुड़ गईं!</string>
+    <string name="privacy_ad_choices">ऐड प्राइवेसी विकल्प</string>
 </resources>

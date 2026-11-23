@@ -750,6 +750,7 @@ fun GroupVerdictView(
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.replay_judge))
         }
+        com.roastbattle.app.ui.components.BonusBattlesCard(placement = "group_verdict")
         com.roastbattle.app.ui.components.TalkStickerPromo()
         if (reported) {
             Text(stringResource(R.string.report_sent), color = MaterialTheme.colorScheme.secondary, textAlign = TextAlign.Center)

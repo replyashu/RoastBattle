@@ -128,6 +128,7 @@ private fun OutOfBattlesDialog(onDismiss: () -> Unit, onUnlocked: () -> Unit) {
                             activity,
                             onReward = { Allowance.reward(context) },
                             onClosed = { rewarded -> if (rewarded) onUnlocked() },
+                            placement = "out_of_battles",
                         )
                         if (!shown) message = noAd
                     }) {
@@ -212,6 +213,59 @@ fun ProDialog(onDismiss: () -> Unit) {
             }
         },
     )
+}
+
+/**
+ * Opt-in "watch an ad for more battles" card, shown before the player runs out (under verdicts, and on Home
+ * when only a few battles are left). Hidden for Pro and once today's ad bonuses are used.
+ */
+@Composable
+fun BonusBattlesCard(placement: String, modifier: Modifier = Modifier, onlyWhenLeftAtMost: Int? = null) {
+    val context = LocalContext.current
+    val isPro by Pro.active.collectAsState()
+    var state by remember { mutableStateOf(Allowance.state(context)) }
+    var done by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    val noAd = stringResource(R.string.out_ad_failed)
+    if (isPro) return
+    if (!done && (!state.canWatchAd || (onlyWhenLeftAtMost != null && state.left > onlyWhenLeftAtMost))) return
+    LaunchedEffect(placement) { RewardedAds.offerShown(placement) }
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Panel)
+            .clickable(enabled = !done) {
+                val activity = context.findActivity()
+                val shown = activity != null && RewardedAds.show(
+                    activity,
+                    onReward = { Allowance.reward(context) },
+                    onClosed = { rewarded ->
+                        state = Allowance.state(context)
+                        if (rewarded) done = true
+                    },
+                    placement = placement,
+                )
+                message = if (shown) null else noAd
+            }
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Filled.PlayCircle, contentDescription = null, tint = Gold, modifier = Modifier.size(32.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            if (done) {
+                Text(stringResource(R.string.bonus_card_done, AllowanceState.AD_BONUS), fontWeight = FontWeight.Bold, color = Gold)
+            } else {
+                Text(stringResource(R.string.bonus_card_title), fontWeight = FontWeight.Bold)
+                Text(
+                    message ?: stringResource(R.string.bonus_card_body, AllowanceState.AD_BONUS),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (message != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
 }
 
 /** "N free battles left today" (nothing for Pro). */

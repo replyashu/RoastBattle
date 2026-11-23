@@ -167,4 +167,8 @@
     <string name="battles_left">Oggi ti restano %1$d battaglie gratis</string>
     <string name="promo_talksticker_title">Fai parlare questo roast 🎤</string>
     <string name="promo_talksticker_body">TalkSticker trasforma la tua voce in un cartone che parla per WhatsApp. Gratis.</string>
+    <string name="bonus_card_title">Vuoi altre battaglie?</string>
+    <string name="bonus_card_body">Guarda un breve annuncio e ottieni %1$d battaglie extra oggi.</string>
+    <string name="bonus_card_done">+%1$d battaglie aggiunte!</string>
+    <string name="privacy_ad_choices">Scelte sulla privacy degli annunci</string>
 </resources>

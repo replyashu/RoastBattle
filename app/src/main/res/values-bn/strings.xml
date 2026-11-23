@@ -167,4 +167,8 @@
     <string name="battles_left">আজ %1$dটা ফ্রি ব্যাটল বাকি</string>
     <string name="promo_talksticker_title">এই রোস্টকে কথা বলাও 🎤</string>
     <string name="promo_talksticker_body">TalkSticker তোমার গলাকে WhatsApp-এর জন্য কথা বলা কার্টুনে বদলে দেয়। ফ্রি।</string>
+    <string name="bonus_card_title">আরও ব্যাটল চাই?</string>
+    <string name="bonus_card_body">একটা ছোট বিজ্ঞাপন দেখো, আজ আরও %1$dটা ব্যাটল পাও।</string>
+    <string name="bonus_card_done">+%1$dটা ব্যাটল যোগ হলো!</string>
+    <string name="privacy_ad_choices">বিজ্ঞাপনের প্রাইভেসি বিকল্প</string>
 </resources>

@@ -169,4 +169,8 @@
     <string name="battles_left">%1$d free battles left today</string>
     <string name="promo_talksticker_title">Make this roast talk 🎤</string>
     <string name="promo_talksticker_body">TalkSticker turns your voice into a talking cartoon for WhatsApp. Free.</string>
+    <string name="bonus_card_title">Want more battles?</string>
+    <string name="bonus_card_body">Watch a short ad and get %1$d extra battles today.</string>
+    <string name="bonus_card_done">+%1$d battles added!</string>
+    <string name="privacy_ad_choices">Ad privacy choices</string>
 </resources>

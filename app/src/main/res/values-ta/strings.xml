@@ -167,4 +167,8 @@
     <string name="battles_left">இன்று %1$d இலவச போட்டிகள் மீதம்</string>
     <string name="promo_talksticker_title">இந்த ரோஸ்டைப் பேச வை 🎤</string>
     <string name="promo_talksticker_body">TalkSticker உங்கள் குரலை WhatsApp-க்கான பேசும் கார்ட்டூனாக மாற்றும். இலவசம்.</string>
+    <string name="bonus_card_title">இன்னும் போட்டிகள் வேண்டுமா?</string>
+    <string name="bonus_card_body">ஒரு சிறிய விளம்பரம் பார்த்து இன்று இன்னும் %1$d போட்டிகள் பெறுங்கள்.</string>
+    <string name="bonus_card_done">+%1$d போட்டிகள் சேர்ந்தன!</string>
+    <string name="privacy_ad_choices">விளம்பர தனியுரிமை தேர்வுகள்</string>
 </resources>

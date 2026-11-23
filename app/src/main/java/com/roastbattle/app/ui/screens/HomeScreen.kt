@@ -150,6 +150,7 @@ fun HomeScreen(
         item { ModeCard(Icons.Filled.Forum, stringResource(R.string.home_group_title), stringResource(R.string.home_group_body), Color(0xFF00A884), onGroup) }
         item { ModeCard(Icons.Filled.SmartToy, stringResource(R.string.home_ai_title), stringResource(R.string.home_ai_body), Color(0xFF7C4DFF), onVsAi) }
         item { com.roastbattle.app.ui.components.BattlesLeft() }
+        item { com.roastbattle.app.ui.components.BonusBattlesCard(placement = "home", onlyWhenLeftAtMost = 2) }
         item {
             val parsed = BattleCodec.parseCode(code)
             Column(Modifier.padding(top = 4.dp)) {

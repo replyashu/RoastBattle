@@ -23,7 +23,7 @@ data class AllowanceState(val day: Long, val used: Int, val bonus: Int, val adsW
     companion object {
         const val FREE_PER_DAY = 5
         const val AD_BONUS = 5
-        const val MAX_ADS_PER_DAY = 3
+        const val MAX_ADS_PER_DAY = 5
     }
 }
 

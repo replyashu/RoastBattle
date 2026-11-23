@@ -167,4 +167,8 @@
     <string name="battles_left">Encore %1$d battles gratuites aujourd\'hui</string>
     <string name="promo_talksticker_title">Fais parler ce clash 🎤</string>
     <string name="promo_talksticker_body">TalkSticker transforme ta voix en dessin animé qui parle pour WhatsApp. Gratuit.</string>
+    <string name="bonus_card_title">Encore des battles ?</string>
+    <string name="bonus_card_body">Regarde une courte pub et gagne %1$d battles en plus aujourd\'hui.</string>
+    <string name="bonus_card_done">+%1$d battles ajoutées !</string>
+    <string name="privacy_ad_choices">Choix de confidentialité des pubs</string>
 </resources>

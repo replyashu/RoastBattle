@@ -1,5 +1,6 @@
 package com.roastbattle.app.ui.screens
 
+import com.roastbattle.app.ui.components.findActivity
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -102,6 +103,13 @@ fun SettingsScreen(onBack: () -> Unit, onRules: () -> Unit) {
                         Text(stringResource(R.string.settings_analytics_hint), style = MaterialTheme.typography.bodySmall)
                     }
                     Switch(checked = telemetryOn, onCheckedChange = null)
+                }
+            }
+            if (com.roastbattle.app.ads.RewardedAds.privacyOptionsRequired(context)) {
+                item {
+                    LinkRow(stringResource(R.string.privacy_ad_choices)) {
+                        context.findActivity()?.let { com.roastbattle.app.ads.RewardedAds.showPrivacyOptions(it) }
+                    }
                 }
             }
             item { LinkRow(stringResource(R.string.settings_rules), onRules) }

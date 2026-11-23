@@ -167,4 +167,8 @@
     <string name="battles_left">ఈరోజు %1$d ఉచిత బ్యాటిల్స్ మిగిలాయి</string>
     <string name="promo_talksticker_title">ఈ రోస్ట్‌ని మాట్లాడించండి 🎤</string>
     <string name="promo_talksticker_body">TalkSticker మీ గొంతును WhatsApp కోసం మాట్లాడే కార్టూన్‌గా మారుస్తుంది. ఉచితం.</string>
+    <string name="bonus_card_title">ఇంకా బ్యాటిల్స్ కావాలా?</string>
+    <string name="bonus_card_body">చిన్న యాడ్ చూసి ఈరోజు ఇంకా %1$d బ్యాటిల్స్ పొందండి.</string>
+    <string name="bonus_card_done">+%1$d బ్యాటిల్స్ జోడించబడ్డాయి!</string>
+    <string name="privacy_ad_choices">యాడ్ ప్రైవసీ ఎంపికలు</string>
 </resources>

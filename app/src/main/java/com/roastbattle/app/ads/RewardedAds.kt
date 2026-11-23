@@ -10,6 +10,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.roastbattle.app.BuildConfig
@@ -77,7 +78,13 @@ object RewardedAds {
      * Shows the preloaded ad. [onReward] runs only if the player watched it to the end; [onClosed] always runs
      * (with whether it was rewarded). Returns false if no ad is ready (a new one starts loading).
      */
-    fun show(activity: Activity, onReward: () -> Unit, onClosed: (rewarded: Boolean) -> Unit = {}): Boolean {
+    fun show(
+        activity: Activity,
+        onReward: () -> Unit,
+        onClosed: (rewarded: Boolean) -> Unit = {},
+        placement: String = "unknown",
+    ): Boolean {
+        Telemetry.event("ad_offer_tapped", "placement" to placement, "ready" to (ad != null))
         val current = ad ?: run {
             load(activity.applicationContext)
             return false
@@ -98,9 +105,24 @@ object RewardedAds {
         }
         current.show(activity) {
             rewarded = true
-            Telemetry.event("ad_rewarded")
+            Telemetry.event("ad_rewarded", "placement" to placement)
             onReward()
         }
         return true
+    }
+
+    /** Logs that an ad offer was put in front of the player (to see which placements work). */
+    fun offerShown(placement: String) = Telemetry.event("ad_offer_shown", "placement" to placement)
+
+    /** True when the player is in a region (EEA/UK/CH) where they must be able to change their ad consent. */
+    fun privacyOptionsRequired(context: Context): Boolean =
+        UserMessagingPlatform.getConsentInformation(context).privacyOptionsRequirementStatus ==
+            ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+
+    /** Re-opens Google's consent form so the player can change or withdraw ad consent. */
+    fun showPrivacyOptions(activity: Activity) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity) { error ->
+            if (error != null) Log.w(TAG, "Privacy options: ${error.message}")
+        }
     }
 }
