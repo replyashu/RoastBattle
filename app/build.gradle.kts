@@ -56,7 +56,11 @@ android {
     }
 
     androidResources {
-        generateLocaleConfig = true
+        // No generated per-app language list (locales_config). On Android 16 the system trims the app's
+        // locales to that list (framework bug 400163083); when nothing matches (e.g. a phone language we don't ship, or he/iw and
+        // id/in spelled differently) the list comes out empty and the app crashes at launch with an NPE in
+        // ConfigurationController.updateLocaleListFromAppContext. The in-app language picker still works.
+        generateLocaleConfig = false
     }
 
     buildTypes {
