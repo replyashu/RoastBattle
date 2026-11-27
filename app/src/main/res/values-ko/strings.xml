@@ -171,4 +171,12 @@
     <string name="bonus_card_body">짧은 광고를 보고 오늘 배틀 %1$d번을 더 받으세요.</string>
     <string name="bonus_card_done">배틀 +%1$d번 추가!</string>
     <string name="privacy_ad_choices">광고 개인정보 선택</string>
+    <string name="season_christmas_title">크리스마스 로스트 시작!</string>
+    <string name="season_christmas_body">시크릿 산타 선물, 파티 댄스, 크리스마스 스웨터를 로스트하세요. 타드카 판사는 축제 분위기예요!</string>
+    <string name="season_new_year_title">새해 로스트!</string>
+    <string name="season_new_year_body">새해 결심이 깨지기 전에 로스트하세요. 올해 마지막 로스트!</string>
+    <string name="season_cta_ai">AI 로스트하기</string>
+    <string name="season_cta_group">그룹 로스트</string>
+    <string name="season_greet_christmas">🎄 Roast Battle이 메리 크리스마스!</string>
+    <string name="season_greet_new_year">🎆 Roast Battle이 새해 복 많이 받으세요!</string>
 </resources>

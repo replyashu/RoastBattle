@@ -171,4 +171,12 @@
     <string name="bonus_card_body">एक छोटा ऐड देखो और आज %1$d बैटल और पाओ।</string>
     <string name="bonus_card_done">+%1$d बैटल जुड़ गईं!</string>
     <string name="privacy_ad_choices">ऐड प्राइवेसी विकल्प</string>
+    <string name="season_christmas_title">क्रिसमस रोस्ट शुरू!</string>
+    <string name="season_christmas_body">उनके सीक्रेट सांता गिफ्ट, पार्टी डांस और क्रिसमस स्वेटर को रोस्ट करो। जज तड़का फेस्टिव मूड में है!</string>
+    <string name="season_new_year_title">न्यू ईयर रोस्ट!</string>
+    <string name="season_new_year_body">उनके न्यू ईयर रेज़ोल्यूशन टूटने से पहले रोस्ट करो। साल के आखिरी रोस्ट!</string>
+    <string name="season_cta_ai">AI को रोस्ट करो</string>
+    <string name="season_cta_group">ग्रुप रोस्ट</string>
+    <string name="season_greet_christmas">🎄 Roast Battle की तरफ से मेरी क्रिसमस!</string>
+    <string name="season_greet_new_year">🎆 Roast Battle की तरफ से नया साल मुबारक!</string>
 </resources>

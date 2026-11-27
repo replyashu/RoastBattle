@@ -171,4 +171,12 @@
     <string name="bonus_card_body">एक छोटी जाहिरात बघा आणि आज आणखी %1$d बॅटल मिळवा.</string>
     <string name="bonus_card_done">+%1$d बॅटल जोडल्या!</string>
     <string name="privacy_ad_choices">जाहिरात प्रायव्हसी पर्याय</string>
+    <string name="season_christmas_title">ख्रिसमस रोस्ट सुरू!</string>
+    <string name="season_christmas_body">त्यांचे सीक्रेट सांता गिफ्ट, पार्टी डान्स आणि ख्रिसमस स्वेटर रोस्ट करा. जज तडका सणाच्या मूडमध्ये आहे!</string>
+    <string name="season_new_year_title">न्यू इयर रोस्ट!</string>
+    <string name="season_new_year_body">त्यांचे नवीन वर्षाचे संकल्प मोडण्याआधीच रोस्ट करा. वर्षातले शेवटचे रोस्ट!</string>
+    <string name="season_cta_ai">AI ला रोस्ट करा</string>
+    <string name="season_cta_group">ग्रुप रोस्ट</string>
+    <string name="season_greet_christmas">🎄 Roast Battle कडून मेरी ख्रिसमस!</string>
+    <string name="season_greet_new_year">🎆 Roast Battle कडून नवीन वर्षाच्या शुभेच्छा!</string>
 </resources>

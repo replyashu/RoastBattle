@@ -29,7 +29,7 @@ suspend fun shareVerdict(context: Context, battle: Battle) {
     val verdict = battle.verdict ?: return
     val link = if (battle.mode == Mode.CHALLENGE) Links.challenge(battle.id) else Links.playStore(null)
     val result = verdict.winner?.let { context.getString(R.string.verdict_wins, battle.name(it)) } ?: context.getString(R.string.verdict_tie)
-    val message = context.getString(R.string.verdict_message, result, link)
+    val message = seasonGreeting(context) + context.getString(R.string.verdict_message, result, link)
     val texts = CardTexts(
         title = context.getString(R.string.card_title),
         wins = context.getString(R.string.verdict_wins),
@@ -71,4 +71,11 @@ fun ReportDialog(onDismiss: () -> Unit, onReport: (ReportReason) -> Unit) {
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** "🎄 Merry Christmas from Roast Battle!" in season (plus a line break), else "". */
+fun seasonGreeting(context: Context): String = when (com.roastbattle.app.season.Season.current()) {
+    com.roastbattle.app.season.Season.CHRISTMAS -> context.getString(R.string.season_greet_christmas) + "\n"
+    com.roastbattle.app.season.Season.NEW_YEAR -> context.getString(R.string.season_greet_new_year) + "\n"
+    null -> ""
 }

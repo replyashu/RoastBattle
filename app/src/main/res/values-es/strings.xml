@@ -171,4 +171,12 @@
     <string name="bonus_card_body">Mira un anuncio corto y gana %1$d batallas extra hoy.</string>
     <string name="bonus_card_done">¡+%1$d batallas añadidas!</string>
     <string name="privacy_ad_choices">Opciones de privacidad de anuncios</string>
+    <string name="season_christmas_title">¡Empieza el Roast navideño!</string>
+    <string name="season_christmas_body">Rostea sus regalos de amigo invisible, sus bailes de fiesta y sus jerséis navideños. ¡El juez Tadka está de fiesta!</string>
+    <string name="season_new_year_title">¡Roast de Año Nuevo!</string>
+    <string name="season_new_year_body">Rostea sus propósitos antes de que los rompan. ¡Los últimos roasts del año!</string>
+    <string name="season_cta_ai">Rostea a la IA</string>
+    <string name="season_cta_group">Roast en grupo</string>
+    <string name="season_greet_christmas">🎄 ¡Feliz Navidad de parte de Roast Battle!</string>
+    <string name="season_greet_new_year">🎆 ¡Feliz Año Nuevo de parte de Roast Battle!</string>
 </resources>

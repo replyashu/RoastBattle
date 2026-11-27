@@ -171,4 +171,12 @@
     <string name="bonus_card_body">ஒரு சிறிய விளம்பரம் பார்த்து இன்று இன்னும் %1$d போட்டிகள் பெறுங்கள்.</string>
     <string name="bonus_card_done">+%1$d போட்டிகள் சேர்ந்தன!</string>
     <string name="privacy_ad_choices">விளம்பர தனியுரிமை தேர்வுகள்</string>
+    <string name="season_christmas_title">கிறிஸ்துமஸ் ரோஸ்ட் தொடங்கியது!</string>
+    <string name="season_christmas_body">அவர்களின் சீக்ரெட் சாண்டா பரிசுகள், பார்ட்டி டான்ஸ், கிறிஸ்துமஸ் ஸ்வெட்டரை ரோஸ்ட் செய்யுங்கள். நீதிபதி தட்கா பண்டிகை மனநிலையில்!</string>
+    <string name="season_new_year_title">புத்தாண்டு ரோஸ்ட்!</string>
+    <string name="season_new_year_body">அவர்களின் புத்தாண்டு தீர்மானங்கள் உடையும் முன் ரோஸ்ட் செய்யுங்கள். ஆண்டின் கடைசி ரோஸ்ட்!</string>
+    <string name="season_cta_ai">AI-ஐ ரோஸ்ட் செய்</string>
+    <string name="season_cta_group">குழு ரோஸ்ட்</string>
+    <string name="season_greet_christmas">🎄 Roast Battle-இன் கிறிஸ்துமஸ் வாழ்த்துகள்!</string>
+    <string name="season_greet_new_year">🎆 Roast Battle-இன் புத்தாண்டு வாழ்த்துகள்!</string>
 </resources>

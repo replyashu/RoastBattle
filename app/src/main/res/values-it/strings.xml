@@ -171,4 +171,12 @@
     <string name="bonus_card_body">Guarda un breve annuncio e ottieni %1$d battaglie extra oggi.</string>
     <string name="bonus_card_done">+%1$d battaglie aggiunte!</string>
     <string name="privacy_ad_choices">Scelte sulla privacy degli annunci</string>
+    <string name="season_christmas_title">Il Roast di Natale è iniziato!</string>
+    <string name="season_christmas_body">Prendi in giro i loro regali di Secret Santa, i balli alle feste e i maglioni natalizi. Il giudice Tadka è in vena di festa!</string>
+    <string name="season_new_year_title">Il Roast di Capodanno!</string>
+    <string name="season_new_year_body">Prendi in giro i loro buoni propositi prima che li infrangano. Gli ultimi roast dell\'anno!</string>
+    <string name="season_cta_ai">Sfida l\'IA</string>
+    <string name="season_cta_group">Roast di gruppo</string>
+    <string name="season_greet_christmas">🎄 Buon Natale da Roast Battle!</string>
+    <string name="season_greet_new_year">🎆 Buon anno da Roast Battle!</string>
 </resources>

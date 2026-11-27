@@ -130,7 +130,7 @@ object RoastAi {
             safetySettings = safety,
             systemInstruction = content {
                 val vsAi = if (battle.mode == Mode.VS_AI) battle.aiLevel ?: RoastbotLevel.NORMAL else null
-                text(Prompts.judgeSystem(battle.language, vsAi))
+                text(Prompts.judgeSystem(battle.language, vsAi, com.roastbattle.app.season.Season.current()))
             },
         )
         val text = model.generateContent(Prompts.judgeUser(battle)).text
@@ -146,7 +146,7 @@ object RoastAi {
                 responseSchema = groupVerdictSchema
             },
             safetySettings = safety,
-            systemInstruction = content { text(Prompts.groupJudgeSystem(group.language)) },
+            systemInstruction = content { text(Prompts.groupJudgeSystem(group.language, com.roastbattle.app.season.Season.current())) },
         )
         val text = model.generateContent(Prompts.groupJudgeUser(group)).text
         text?.let { VerdictParser.parseGroup(it, group.players.size) }
@@ -187,7 +187,7 @@ object RoastAi {
                 responseSchema = roastSchema
             },
             safetySettings = safety,
-            systemInstruction = content { text(Prompts.roasterSystem(language, level)) },
+            systemInstruction = content { text(Prompts.roasterSystem(language, level, com.roastbattle.app.season.Season.current())) },
         )
         model.generateContent(Prompts.roasterUser(name, about, theirLastRoast, round)).text?.let { VerdictParser.parseRoast(it) }
     }

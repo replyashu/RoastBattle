@@ -130,6 +130,8 @@ fun HomeScreen(
         }
     }
 
+    val season = remember { com.roastbattle.app.season.Season.current() }
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 32.dp),
@@ -145,6 +147,7 @@ fun HomeScreen(
             }
         }
         item { JudgePanel(mouth = MouthShape.REST, sizeFraction = 0.42f) }
+        season?.let { item { com.roastbattle.app.ui.components.SeasonCard(it, onVsAi = onVsAi, onGroup = onGroup) } }
         item { ModeCard(Icons.AutoMirrored.Filled.Send, stringResource(R.string.home_challenge_title), stringResource(R.string.home_challenge_body), Brand, onChallenge) }
         item { ModeCard(Icons.Filled.Groups, stringResource(R.string.home_pass_title), stringResource(R.string.home_pass_body), Gold, onPassPhone) }
         item { ModeCard(Icons.Filled.Forum, stringResource(R.string.home_group_title), stringResource(R.string.home_group_body), Color(0xFF00A884), onGroup) }
@@ -189,6 +192,8 @@ fun HomeScreen(
                 HistoryRow(b, onClick = { if (b.mode == Mode.CHALLENGE) onOpenCode(b.id) else onOpenLocal(b.id) })
             }
         }
+    }
+    com.roastbattle.app.season.SeasonalEffects(season)
     }
 }
 

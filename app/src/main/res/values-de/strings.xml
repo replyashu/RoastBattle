@@ -171,4 +171,12 @@
     <string name="bonus_card_body">Schau eine kurze Werbung und hol dir heute %1$d Extra-Battles.</string>
     <string name="bonus_card_done">+%1$d Battles dazu!</string>
     <string name="privacy_ad_choices">Werbe-Datenschutz</string>
+    <string name="season_christmas_title">Christmas-Roast läuft!</string>
+    <string name="season_christmas_body">Roaste ihre Wichtelgeschenke, ihren Partytanz und ihre Weihnachtspullis. Richter Tadka ist in Festtagslaune!</string>
+    <string name="season_new_year_title">Silvester-Roast!</string>
+    <string name="season_new_year_body">Roaste ihre Vorsätze, bevor sie sie brechen. Die letzten Roasts des Jahres!</string>
+    <string name="season_cta_ai">Die KI roasten</string>
+    <string name="season_cta_group">Gruppen-Roast</string>
+    <string name="season_greet_christmas">🎄 Frohe Weihnachten von Roast Battle!</string>
+    <string name="season_greet_new_year">🎆 Frohes neues Jahr von Roast Battle!</string>
 </resources>

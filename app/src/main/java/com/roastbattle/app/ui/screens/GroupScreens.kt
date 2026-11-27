@@ -808,6 +808,6 @@ fun shareGroupVerdict(context: Context, group: GroupBattle) {
     }.toMutableList()
     if (verdict.bestLine.isNotBlank()) lines += "“${verdict.bestLine}”"
     val link = if (group.mode == GroupMode.ONLINE) Links.group(group.id) else Links.playStore(null)
-    Sharer.shareText(context, context.getString(R.string.group_share_message, lines.joinToString("\n"), link))
+    Sharer.shareText(context, com.roastbattle.app.ui.components.seasonGreeting(context) + context.getString(R.string.group_share_message, lines.joinToString("\n"), link))
     Telemetry.event("group_verdict_shared", "mode" to group.mode.name)
 }

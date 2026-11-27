@@ -171,4 +171,12 @@
     <string name="bonus_card_body">একটা ছোট বিজ্ঞাপন দেখো, আজ আরও %1$dটা ব্যাটল পাও।</string>
     <string name="bonus_card_done">+%1$dটা ব্যাটল যোগ হলো!</string>
     <string name="privacy_ad_choices">বিজ্ঞাপনের প্রাইভেসি বিকল্প</string>
+    <string name="season_christmas_title">ক্রিসমাস রোস্ট চলছে!</string>
+    <string name="season_christmas_body">ওদের সিক্রেট সান্তা গিফট, পার্টির নাচ আর বড়দিনের সোয়েটার নিয়ে রোস্ট করো। জাজ তড়কা উৎসবের মেজাজে!</string>
+    <string name="season_new_year_title">নিউ ইয়ার রোস্ট!</string>
+    <string name="season_new_year_body">ওদের নতুন বছরের প্রতিজ্ঞা ভাঙার আগেই রোস্ট করো। বছরের শেষ রোস্ট!</string>
+    <string name="season_cta_ai">AI-কে রোস্ট করো</string>
+    <string name="season_cta_group">গ্রুপ রোস্ট</string>
+    <string name="season_greet_christmas">🎄 Roast Battle-এর তরফ থেকে শুভ বড়দিন!</string>
+    <string name="season_greet_new_year">🎆 Roast Battle-এর তরফ থেকে শুভ নববর্ষ!</string>
 </resources>

@@ -173,4 +173,12 @@
     <string name="bonus_card_body">Watch a short ad and get %1$d extra battles today.</string>
     <string name="bonus_card_done">+%1$d battles added!</string>
     <string name="privacy_ad_choices">Ad privacy choices</string>
+    <string name="season_christmas_title">Christmas Roast is on!</string>
+    <string name="season_christmas_body">Roast their Secret Santa gifts, party dancing and holiday sweaters. Judge Tadka is in a festive mood!</string>
+    <string name="season_new_year_title">New Year Roast!</string>
+    <string name="season_new_year_body">Roast their resolutions before they break them. Last roasts of the year!</string>
+    <string name="season_cta_ai">Roast the AI</string>
+    <string name="season_cta_group">Group roast</string>
+    <string name="season_greet_christmas">🎄 Merry Christmas from Roast Battle!</string>
+    <string name="season_greet_new_year">🎆 Happy New Year from Roast Battle!</string>
 </resources>

@@ -171,4 +171,12 @@
     <string name="bonus_card_body">చిన్న యాడ్ చూసి ఈరోజు ఇంకా %1$d బ్యాటిల్స్ పొందండి.</string>
     <string name="bonus_card_done">+%1$d బ్యాటిల్స్ జోడించబడ్డాయి!</string>
     <string name="privacy_ad_choices">యాడ్ ప్రైవసీ ఎంపికలు</string>
+    <string name="season_christmas_title">క్రిస్మస్ రోస్ట్ మొదలైంది!</string>
+    <string name="season_christmas_body">వారి సీక్రెట్ శాంటా గిఫ్ట్‌లు, పార్టీ డ్యాన్స్, క్రిస్మస్ స్వెటర్‌ని రోస్ట్ చేయండి. జడ్జ్ తడ్కా పండుగ మూడ్‌లో ఉంది!</string>
+    <string name="season_new_year_title">న్యూ ఇయర్ రోస్ట్!</string>
+    <string name="season_new_year_body">వారి న్యూ ఇయర్ రిజల్యూషన్లు విరిగేలోపే రోస్ట్ చేయండి. ఏడాదిలో చివరి రోస్ట్‌లు!</string>
+    <string name="season_cta_ai">AI ని రోస్ట్ చేయండి</string>
+    <string name="season_cta_group">గ్రూప్ రోస్ట్</string>
+    <string name="season_greet_christmas">🎄 Roast Battle నుండి మెర్రీ క్రిస్మస్!</string>
+    <string name="season_greet_new_year">🎆 Roast Battle నుండి హ్యాపీ న్యూ ఇయర్!</string>
 </resources>

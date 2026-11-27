@@ -171,4 +171,12 @@
     <string name="bonus_card_body">Regarde une courte pub et gagne %1$d battles en plus aujourd\'hui.</string>
     <string name="bonus_card_done">+%1$d battles ajoutées !</string>
     <string name="privacy_ad_choices">Choix de confidentialité des pubs</string>
+    <string name="season_christmas_title">Le Roast de Noël est lancé !</string>
+    <string name="season_christmas_body">Clashe leurs cadeaux de Secret Santa, leur danse de fête et leurs pulls de Noël. Le juge Tadka est d\'humeur festive !</string>
+    <string name="season_new_year_title">Le Roast du Nouvel An !</string>
+    <string name="season_new_year_body">Clashe leurs bonnes résolutions avant qu\'ils ne les oublient. Les derniers roasts de l\'année !</string>
+    <string name="season_cta_ai">Clasher l\'IA</string>
+    <string name="season_cta_group">Roast en groupe</string>
+    <string name="season_greet_christmas">🎄 Joyeux Noël de la part de Roast Battle !</string>
+    <string name="season_greet_new_year">🎆 Bonne année de la part de Roast Battle !</string>
 </resources>
