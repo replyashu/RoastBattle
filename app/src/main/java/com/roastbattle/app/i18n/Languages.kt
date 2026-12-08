@@ -22,11 +22,15 @@ enum class AppLanguage(val tag: String, val autonym: String) {
     ITALIAN("it", "Italiano"),
     KOREAN("ko", "한국어"),
     SPANISH("es", "Español"),
+    ARABIC("ar", "العربية"),
+    RUSSIAN("ru", "Русский"),
+    HEBREW("he", "עברית"),
     ;
 
     companion object {
         fun fromTag(tag: String?): AppLanguage? {
-            val lang = tag?.let { Locale.forLanguageTag(it).language } ?: return null
+            // Older Android reports Hebrew as the legacy code "iw".
+            val lang = tag?.let { Locale.forLanguageTag(it).language }?.let { if (it == "iw") "he" else it } ?: return null
             return entries.firstOrNull { it.tag == lang }
         }
     }
@@ -78,6 +82,22 @@ enum class BattleLanguage(val code: String, val autonym: String, val promptStyle
         "Spanish, casual banter between friends (tú), neutral Spanish understood in Spain and Latin America.",
         "es-ES",
     ),
+    ARABIC(
+        "ar", "العربية",
+        "Arabic in Arabic script: easy, casual Arabic understood across Egypt, the Gulf and the Levant (light dialect words are fine), " +
+            "teasing like friends, with local references where they fit.",
+        "ar",
+    ),
+    RUSSIAN(
+        "ru", "Русский",
+        "Russian, casual banter between friends (ты, not Вы), with Russian slang and references where they fit.",
+        "ru-RU",
+    ),
+    HEBREW(
+        "he", "עברית",
+        "Hebrew in Hebrew script, casual Israeli slang the way friends tease each other, with local references where they fit.",
+        "he-IL",
+    ),
     ;
 
     companion object {
@@ -95,6 +115,9 @@ enum class BattleLanguage(val code: String, val autonym: String, val promptStyle
             AppLanguage.ITALIAN -> ITALIAN
             AppLanguage.KOREAN -> KOREAN
             AppLanguage.SPANISH -> SPANISH
+            AppLanguage.ARABIC -> ARABIC
+            AppLanguage.RUSSIAN -> RUSSIAN
+            AppLanguage.HEBREW -> HEBREW
             AppLanguage.HINDI, null -> HINGLISH
         }
     }

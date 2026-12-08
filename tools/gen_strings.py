@@ -360,6 +360,16 @@ from strings_v14 import V14  # noqa: E402
 assert not set(V14) & set(TABLE), set(V14) & set(TABLE)
 TABLE.update(V14)
 
+# 1.4.0: Arabic, Russian, Hebrew (Android's folder for Hebrew is values-iw), every key.
+from strings_ar import AR  # noqa: E402
+from strings_ru import RU  # noqa: E402
+from strings_he import HE  # noqa: E402
+
+for _name, _d in (("ar", AR), ("ru", RU), ("he", HE)):
+    assert set(_d) == set(TABLE), (_name, set(_d) ^ set(TABLE))
+LOCALES = LOCALES + ["ar", "ru", "iw"]
+TABLE = {k: v + [AR[k], RU[k], HE[k]] for k, v in TABLE.items()}
+
 # Same in every locale.
 UNTRANSLATABLE = {
     "app_name": "Roast Battle",
