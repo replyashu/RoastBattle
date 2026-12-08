@@ -78,9 +78,16 @@ enum class BattleLanguage(val code: String, val autonym: String, val promptStyle
         "ko-KR",
     ),
     SPANISH(
-        "es", "Español",
-        "Spanish, casual banter between friends (tú), neutral Spanish understood in Spain and Latin America.",
+        "es", "Español (España)",
+        "Spanish from Spain, casual banter between friends (tú, vosotros), with Spanish slang and references where they fit (tío, guay, flipar).",
         "es-ES",
+    ),
+    /** Latin American Spanish (1.4.0): most of our Spanish speakers are in Mexico, Colombia and Central America. */
+    LATAM_SPANISH(
+        "es-419", "Español (Latinoamérica)",
+        "Latin American Spanish, casual banter between friends (tú, ustedes, never vosotros), with Latin American slang and " +
+            "references where they fit (Mexican, Colombian, Argentinian and Central American), understood across the region.",
+        "es-MX",
     ),
     ARABIC(
         "ar", "العربية",
@@ -114,7 +121,8 @@ enum class BattleLanguage(val code: String, val autonym: String, val promptStyle
             AppLanguage.FRENCH -> FRENCH
             AppLanguage.ITALIAN -> ITALIAN
             AppLanguage.KOREAN -> KOREAN
-            AppLanguage.SPANISH -> SPANISH
+            // Spain gets Spain's Spanish; everyone else (Mexico, Colombia, Argentina, US...) Latin American.
+            AppLanguage.SPANISH -> if (Locale.getDefault().country.uppercase() == "ES") SPANISH else LATAM_SPANISH
             AppLanguage.ARABIC -> ARABIC
             AppLanguage.RUSSIAN -> RUSSIAN
             AppLanguage.HEBREW -> HEBREW
