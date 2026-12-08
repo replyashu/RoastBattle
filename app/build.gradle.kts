@@ -39,8 +39,8 @@ android {
         applicationId = "com.roastbattle.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.3.0"
+        versionCode = 6
+        versionName = "1.4.0"
 
         buildConfigField("String", "LINK_HOST", "\"$linkHost\"")
         buildConfigField("String", "PRIVACY_URL", "\"$privacyUrl\"")

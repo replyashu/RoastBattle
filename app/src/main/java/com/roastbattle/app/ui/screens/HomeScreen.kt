@@ -76,6 +76,7 @@ fun HomeScreen(
     onGroup: () -> Unit,
     onOpenGroup: (String) -> Unit,
     onOpenSavedGroup: (String) -> Unit,
+    onDaily: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var history by remember { mutableStateOf(LocalBattles.all(context)) }
@@ -148,6 +149,7 @@ fun HomeScreen(
         }
         item { JudgePanel(mouth = MouthShape.REST, sizeFraction = 0.42f) }
         season?.let { item { com.roastbattle.app.ui.components.SeasonCard(it, onVsAi = onVsAi, onGroup = onGroup) } }
+        item(key = "progress-$refreshTick") { ProgressCards(onDaily = onDaily) }
         item { ModeCard(Icons.AutoMirrored.Filled.Send, stringResource(R.string.home_challenge_title), stringResource(R.string.home_challenge_body), Brand, onChallenge) }
         item { ModeCard(Icons.Filled.Groups, stringResource(R.string.home_pass_title), stringResource(R.string.home_pass_body), Gold, onPassPhone) }
         item { ModeCard(Icons.Filled.Forum, stringResource(R.string.home_group_title), stringResource(R.string.home_group_body), Color(0xFF00A884), onGroup) }
@@ -281,5 +283,58 @@ private fun HistoryRow(b: Battle, onClick: () -> Unit) {
             Text(b.language.autonym, style = MaterialTheme.typography.labelSmall, color = Muted)
         }
         Text(status, style = MaterialTheme.typography.labelLarge, color = if (v == null) Muted else Gold)
+    }
+}
+
+/** Today's roast challenge and the player's rank (1.4.0). */
+@Composable
+private fun ProgressCards(onDaily: () -> Unit) {
+    val context = LocalContext.current
+    val today = remember { java.time.LocalDate.now() }
+    val topic = stringResource(com.roastbattle.app.battle.Progress.topicFor(today))
+    val streak = remember { com.roastbattle.app.battle.Progress.dailyStreak(context, today) }
+    val wonToday = remember { com.roastbattle.app.battle.Progress.dailyWonToday(context, today) }
+    val wins = remember { com.roastbattle.app.battle.Progress.wins(context) }
+    val rank = com.roastbattle.app.battle.Progress.Rank.forWins(wins)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(Brand.copy(alpha = 0.16f))
+                .clickable(onClick = onDaily)
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("🎯", style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.daily_title), style = MaterialTheme.typography.labelLarge, color = Brand, fontWeight = FontWeight.Bold)
+                Text(topic, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+                if (streak > 0) Text(stringResource(R.string.daily_streak, streak), style = MaterialTheme.typography.bodySmall, color = Gold)
+            }
+            Button(onClick = onDaily) { Text(if (wonToday) "✓ " + stringResource(R.string.daily_play) else stringResource(R.string.daily_play)) }
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(Gold.copy(alpha = 0.12f))
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(rank.emoji, style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(rank.label), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Gold)
+                val next = rank.next
+                Text(
+                    if (next == null) stringResource(R.string.rank_card_max, wins)
+                    else stringResource(R.string.rank_card, wins, next.minWins - wins, stringResource(next.label)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Muted,
+                )
+            }
+        }
     }
 }

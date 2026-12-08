@@ -354,6 +354,12 @@ from strings_money import MONEY  # noqa: E402
 assert not set(MONEY) & set(TABLE), set(MONEY) & set(TABLE)
 TABLE.update(MONEY)
 
+# 1.4.0: fairer judging, appeals, ranks, roast ideas, daily challenge.
+from strings_v14 import V14  # noqa: E402
+
+assert not set(V14) & set(TABLE), set(V14) & set(TABLE)
+TABLE.update(V14)
+
 # Same in every locale.
 UNTRANSLATABLE = {
     "app_name": "Roast Battle",

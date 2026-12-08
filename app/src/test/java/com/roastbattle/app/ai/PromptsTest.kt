@@ -88,6 +88,19 @@ class PromptsTest {
     }
 
     @Test
+    fun judgeHasAScoringGuideAndAppealsGoToJudgeMasala() {
+        val plain = Prompts.judgeSystem(BattleLanguage.ENGLISH)
+        assertTrue(plain.contains("Most real attempts land between 5 and 8"))
+        assertTrue(plain.contains("Judge Tadka"))
+        assertTrue(plain.contains("\"reactions\""))
+        val appeal = Prompts.judgeSystem(BattleLanguage.ENGLISH, appeal = Prompts.AppealInfo("Priya", "Rahul"))
+        assertTrue(appeal.contains("Judge Masala"))
+        assertTrue(appeal.contains("Priya appealed"))
+        assertFalse(appeal.lines().first().startsWith(" "))
+        assertTrue(Prompts.ideasUser("Rahul", "", "you type slow", "Gym excuses").contains("<theme>Gym excuses</theme>"))
+    }
+
+    @Test
     fun groupPromptTagsEveryRoastWithPlayerAndTarget() {
         val g = com.roastbattle.app.battle.GroupBattle(
             id = "G",

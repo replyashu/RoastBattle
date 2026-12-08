@@ -34,6 +34,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -76,6 +77,8 @@ fun RoastInput(
     busy: Boolean,
     onSubmit: (String) -> Unit,
     modifier: Modifier = Modifier,
+    /** Set to offer "Need an idea?" (1.4.0): who the player is roasting and what to build on. */
+    ideas: IdeaRequest? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -219,6 +222,14 @@ fun RoastInput(
 
         error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center) }
 
+        if (ideas != null && !recording && !transcribing) {
+            RoastIdeas(language, ideas, enabled = !busy) { idea ->
+                text = (text.trim() + " " + idea).trim().take(Battle.MAX_ROAST_CHARS)
+                typing = true
+                error = null
+            }
+        }
+
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(
                 onClick = {
@@ -253,5 +264,82 @@ fun RoastInput(
                 }
             }
         }
+    }
+}
+
+/** What "Need an idea?" builds on: the opponent, what the player told us about them, their last roast, the theme. */
+data class IdeaRequest(val opponent: String, val about: String = "", val theirLastRoast: String? = null, val theme: String? = null)
+
+/**
+ * "💡 Need an idea?": three quick roast angles from the AI, tap one to drop it in the box and edit it.
+ * [Progress.FREE_IDEAS_PER_DAY] a day, then a short ad for [Progress.AD_IDEAS] more (Pro: no ad).
+ */
+@Composable
+private fun RoastIdeas(language: BattleLanguage, request: IdeaRequest, enabled: Boolean, onPick: (String) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var loading by remember { mutableStateOf(false) }
+    var ideas by remember(request) { mutableStateOf<List<String>>(emptyList()) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var left by remember { mutableStateOf(com.roastbattle.app.battle.Progress.ideasLeft(context)) }
+    val isPro by com.roastbattle.app.premium.Pro.active.collectAsState()
+    val errLimit = stringResource(R.string.err_limit)
+    val errGeneric = stringResource(R.string.err_offline)
+    val noAd = stringResource(R.string.out_ad_failed)
+
+    fun fetch() {
+        loading = true
+        message = null
+        scope.launch {
+            when (val r = RoastAi.ideas(context, language, request.opponent, request.about, request.theirLastRoast, request.theme)) {
+                is AiResult.Ok -> {
+                    ideas = r.value
+                    if (!isPro) com.roastbattle.app.battle.Progress.useIdea(context)
+                    left = com.roastbattle.app.battle.Progress.ideasLeft(context)
+                    Telemetry.event("ideas_shown", "lang" to language.code)
+                }
+                is AiResult.DailyLimit -> message = errLimit
+                else -> message = errGeneric
+            }
+            loading = false
+        }
+    }
+
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (idea in ideas) {
+            androidx.compose.material3.SuggestionChip(
+                onClick = {
+                    Telemetry.event("idea_picked")
+                    onPick(idea)
+                },
+                label = { Text(idea, style = MaterialTheme.typography.bodySmall) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        when {
+            loading -> CircularProgressIndicator(Modifier.size(24.dp))
+            isPro || left > 0 -> TextButton(onClick = { fetch() }, enabled = enabled) {
+                Text("💡 " + stringResource(R.string.ideas_button))
+            }
+            else -> {
+                LaunchedEffect(Unit) { com.roastbattle.app.ads.RewardedAds.offerShown("ideas") }
+                TextButton(
+                    onClick = {
+                        val activity = context.findActivity()
+                        val shown = activity != null && com.roastbattle.app.ads.RewardedAds.show(
+                            activity,
+                            onReward = {
+                                com.roastbattle.app.battle.Progress.rewardIdeas(context)
+                                left = com.roastbattle.app.battle.Progress.ideasLeft(context)
+                            },
+                            placement = "ideas",
+                        )
+                        if (!shown) message = noAd
+                    },
+                    enabled = enabled,
+                ) { Text("▶ " + stringResource(R.string.ideas_more_ad, com.roastbattle.app.battle.Progress.AD_IDEAS)) }
+            }
+        }
+        message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center) }
     }
 }

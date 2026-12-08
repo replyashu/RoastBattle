@@ -104,6 +104,7 @@ fun ChallengeScreen(rematchName: String?, onBack: () -> Unit, onDone: (String) -
                     language = language,
                     label = stringResource(R.string.your_roast_at, target),
                     busy = busy,
+                    ideas = com.roastbattle.app.ui.components.IdeaRequest(opponent = target),
                     onSubmit = { text -> gate.start(context) {
                         busy = true
                         error = null

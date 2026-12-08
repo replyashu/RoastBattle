@@ -96,7 +96,15 @@ fun JudgePanel(
 
 /** A roast in a speech card. [hidden] for fouled roasts. */
 @Composable
-fun RoastCard(name: String, text: String, modifier: Modifier = Modifier, hidden: Boolean = false, highlight: Boolean = false) {
+fun RoastCard(
+    name: String,
+    text: String,
+    modifier: Modifier = Modifier,
+    hidden: Boolean = false,
+    highlight: Boolean = false,
+    /** The judge's reaction to this roast ("🔥 Burnt!"), shown in a corner (1.4.0). */
+    reaction: String? = null,
+) {
     Column(
         modifier
             .fillMaxWidth()
@@ -104,7 +112,21 @@ fun RoastCard(name: String, text: String, modifier: Modifier = Modifier, hidden:
             .background(if (highlight) PanelHigh else Panel)
             .padding(14.dp),
     ) {
-        Text(name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            if (!hidden && !reaction.isNullOrBlank()) {
+                Text(
+                    reaction,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = com.roastbattle.app.ui.theme.Gold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(PanelHigh)
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+            }
+        }
         Text(
             if (hidden) stringResource(R.string.hidden_foul) else "“$text”",
             style = MaterialTheme.typography.bodyLarge,

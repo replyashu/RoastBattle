@@ -76,6 +76,7 @@ fun PassPhoneScreen(onBack: () -> Unit) {
     var judging by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<AiResult<*>?>(null) }
     var result by remember { mutableStateOf<Battle?>(null) }
+    var appealing by remember { mutableStateOf(false) }
     val gate = rememberBattleGate()
 
     val player1 = stringResource(R.string.player1)
@@ -112,6 +113,24 @@ fun PassPhoneScreen(onBack: () -> Unit) {
         }
     }
 
+    // The loser asks Judge Masala to look again (after an ad).
+    fun appeal(done: Battle) {
+        val loser = done.verdict?.winner?.other ?: return
+        appealing = true
+        scope.launch {
+            when (val r = RoastAi.judge(context, done, appeal = loser)) {
+                is AiResult.Ok -> {
+                    val again = done.copy(verdict = r.value)
+                    LocalBattles.save(context, again)
+                    Telemetry.event("appeal_judged", "mode" to "pass", "granted" to (r.value.appeal == com.roastbattle.app.battle.Appeal.GRANTED))
+                    result = again
+                }
+                else -> error = r
+            }
+            appealing = false
+        }
+    }
+
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(R.string.pass_title), onBack)
         Column(
@@ -124,17 +143,22 @@ fun PassPhoneScreen(onBack: () -> Unit) {
         ) {
             val done = result
             when {
-                done != null -> VerdictView(
-                    battle = done,
-                    onShare = { scope.launch { shareVerdict(context, done) } },
-                    onRematch = {
-                        gate.start(context) {
-                            roasts = emptyList()
-                            result = null
-                            handedOver = true
-                        }
-                    },
-                )
+                done != null -> {
+                    VerdictView(
+                        battle = done,
+                        onShare = { scope.launch { shareVerdict(context, done) } },
+                        onRematch = {
+                            gate.start(context) {
+                                roasts = emptyList()
+                                result = null
+                                handedOver = true
+                            }
+                        },
+                        onAppeal = if (done.verdict?.winner != null) ({ appeal(done) }) else null,
+                        appealing = appealing,
+                    )
+                    error?.let { ErrorBox(aiErrorText(it), onRetry = { appeal(done) }) }
+                }
                 !started -> {
                     JudgePanel(mouth = MouthShape.REST, sizeFraction = 0.4f)
                     OutlinedTextField(nameA, { nameA = it.take(Settings.MAX_NAME) }, label = { Text(stringResource(R.string.player1)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
@@ -166,6 +190,10 @@ fun PassPhoneScreen(onBack: () -> Unit) {
                         language = language,
                         label = stringResource(R.string.turn_of, b.name(side)),
                         busy = false,
+                        ideas = com.roastbattle.app.ui.components.IdeaRequest(
+                            opponent = b.name(side.other),
+                            theirLastRoast = roasts.lastOrNull { it.side == side.other }?.text,
+                        ),
                         onSubmit = { text ->
                             roasts = roasts + Roast(side, text, round)
                             handedOver = false
@@ -179,7 +207,7 @@ fun PassPhoneScreen(onBack: () -> Unit) {
 
 /** Roast the AI: Roastbot opens, you answer, two rounds, then the judge. Roastbot is side A. */
 @Composable
-fun VsAiScreen(onBack: () -> Unit) {
+fun VsAiScreen(onBack: () -> Unit, daily: Boolean = false) {
     val context = LocalContext.current
     val settings = (context.applicationContext as RoastBattleApplication).settings
     val scope = rememberCoroutineScope()
@@ -202,6 +230,20 @@ fun VsAiScreen(onBack: () -> Unit) {
     // What this battle is played at: one step easier while the player is on a losing streak.
     var playLevel by remember { mutableStateOf(settings.effectiveRoastbotLevel) }
     val gate = rememberBattleGate()
+    // Daily roast challenge (1.4.0): today's theme for Roastbot and the judge.
+    val theme = if (daily) stringResource(com.roastbattle.app.battle.Progress.topicFor(java.time.LocalDate.now())) else null
+    var appealing by remember { mutableStateOf(false) }
+    var rankUp by remember { mutableStateOf<com.roastbattle.app.battle.Progress.Rank?>(null) }
+    var dailyStreak by remember { mutableStateOf<Int?>(null) }
+
+    /** A human win: rank progress, and today's challenge if this was it. */
+    fun recordHumanWin() {
+        rankUp = com.roastbattle.app.battle.Progress.recordWin(context)
+        if (daily) {
+            dailyStreak = com.roastbattle.app.battle.Progress.recordDailyWin(context)
+            Telemetry.event("daily_won", "streak" to dailyStreak)
+        }
+    }
 
     fun battle() = Battle(
         id = "A${System.currentTimeMillis()}",
@@ -211,6 +253,7 @@ fun VsAiScreen(onBack: () -> Unit) {
         nameB = Settings.cleanName(name).ifBlank { "?" },
         roasts = roasts,
         aiLevel = playLevel,
+        theme = theme,
     )
 
     fun next() {
@@ -225,11 +268,16 @@ fun VsAiScreen(onBack: () -> Unit) {
                         val done = draft.copy(verdict = r.value)
                         LocalBattles.save(context, done)
                         settings.recordVsAiResult(r.value.winner?.let { it == Side.B })
+                        rankUp = null
+                        dailyStreak = null
+                        if (r.value.winner == Side.B) recordHumanWin()
                         Telemetry.event(
                             "vs_ai_judged",
                             "lang" to language.code,
                             "won" to (r.value.winner == Side.B),
                             "level" to playLevel.name,
+                            "bonus" to r.value.crowdBonus,
+                            "daily" to daily,
                         )
                         result = done
                     }
@@ -238,7 +286,7 @@ fun VsAiScreen(onBack: () -> Unit) {
             } else {
                 val round = turn / 2 + 1
                 val theirs = roasts.lastOrNull { it.side == Side.B }?.text
-                when (val r = RoastAi.aiRoast(context, language, Settings.cleanName(name), about, theirs, round, playLevel)) {
+                when (val r = RoastAi.aiRoast(context, language, Settings.cleanName(name), about, theirs, round, playLevel, theme)) {
                     is AiResult.Ok -> {
                         roasts = roasts + Roast(Side.A, r.value, round)
                         thinking = false
@@ -268,7 +316,36 @@ fun VsAiScreen(onBack: () -> Unit) {
                         battle = done,
                         onShare = { scope.launch { shareVerdict(context, done) } },
                         onRematch = null,
+                        onAppeal = if (done.verdict?.winner != Side.B) ({
+                            appealing = true
+                            scope.launch {
+                                when (val r = RoastAi.judge(context, done, appeal = Side.B)) {
+                                    is AiResult.Ok -> {
+                                        val again = done.copy(verdict = r.value)
+                                        LocalBattles.save(context, again)
+                                        if (r.value.winner == Side.B) {
+                                            settings.recordVsAiResult(true)
+                                            recordHumanWin()
+                                        }
+                                        Telemetry.event("appeal_judged", "mode" to "ai", "granted" to (r.value.appeal == com.roastbattle.app.battle.Appeal.GRANTED))
+                                        result = again
+                                    }
+                                    else -> error = r
+                                }
+                                appealing = false
+                            }
+                        }) else null,
+                        appealing = appealing,
+                        extra = {
+                            rankUp?.let {
+                                Text("${it.emoji} " + stringResource(R.string.rank_up, stringResource(it.label)), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
+                            }
+                            dailyStreak?.let {
+                                Text(stringResource(R.string.daily_won, it), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
+                            }
+                        },
                     )
+                    error?.let { ErrorBox(aiErrorText(it)) }
                     OutlinedButton(
                         onClick = {
                             gate.start(context) {
@@ -283,6 +360,9 @@ fun VsAiScreen(onBack: () -> Unit) {
                 }
                 !started -> {
                     JudgePanel(mouth = MouthShape.REST, sizeFraction = 0.4f)
+                    theme?.let {
+                        Text("🎯 " + stringResource(R.string.daily_theme, it), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
+                    }
                     OutlinedTextField(name, { name = it.take(Settings.MAX_NAME) }, label = { Text(stringResource(R.string.your_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(
                         about,
@@ -354,6 +434,11 @@ fun VsAiScreen(onBack: () -> Unit) {
                             language = language,
                             label = stringResource(R.string.ai_your_turn),
                             busy = false,
+                            ideas = com.roastbattle.app.ui.components.IdeaRequest(
+                                opponent = bot + " (an AI robot)",
+                                theirLastRoast = roasts.lastOrNull { it.side == Side.A }?.text,
+                                theme = theme,
+                            ),
                             onSubmit = { text ->
                                 voice.stop()
                                 roasts = roasts + Roast(Side.B, text, turn / 2 + 1)

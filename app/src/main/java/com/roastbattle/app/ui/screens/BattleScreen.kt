@@ -225,6 +225,7 @@ private fun Answer(battle: Battle, myName: String, onReport: () -> Unit, onAnswe
         language = battle.language,
         label = stringResource(R.string.your_comeback),
         busy = judging,
+        ideas = com.roastbattle.app.ui.components.IdeaRequest(opponent = battle.nameA, theirLastRoast = roastA.text),
         onSubmit = { text ->
             val nameB = Settings.cleanName(name).ifBlank { "?" }
             if (settings.myName.isBlank()) settings.myName = nameB

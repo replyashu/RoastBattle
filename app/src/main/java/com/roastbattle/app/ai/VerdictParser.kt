@@ -3,6 +3,7 @@ package com.roastbattle.app.ai
 import com.roastbattle.app.battle.Foul
 import com.roastbattle.app.battle.GroupVerdict
 import com.roastbattle.app.battle.PlayerResult
+import com.roastbattle.app.battle.Reaction
 import com.roastbattle.app.battle.Scores
 import com.roastbattle.app.battle.Side
 import com.roastbattle.app.battle.Verdict
@@ -24,7 +25,11 @@ import kotlinx.serialization.json.doubleOrNull
 object VerdictParser {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
-    fun parse(raw: String): Verdict? {
+    /**
+     * @param crowdBonus points added to side B (the human vs Roastbot) before the winner is decided; ignored if B fouled
+     * @param favour on equal totals this side wins (the human vs Roastbot); otherwise the best line, then wit, decides
+     */
+    fun parse(raw: String, crowdBonus: Int = 0, favour: Side? = null): Verdict? {
         val root = runCatching { json.parseToJsonElement(stripFences(raw)).jsonObject }.getOrNull() ?: return null
         val foul = when (root.str("foul")?.uppercase()) {
             "A" -> Foul.A
@@ -34,15 +39,6 @@ object VerdictParser {
         }
         val a = player(root["a"] as? JsonObject, foul.includes(Side.A)) ?: return null
         val b = player(root["b"] as? JsonObject, foul.includes(Side.B)) ?: return null
-
-        val winner = when {
-            foul == Foul.BOTH -> null
-            foul == Foul.A -> Side.B
-            foul == Foul.B -> Side.A
-            a.scores.total > b.scores.total -> Side.A
-            b.scores.total > a.scores.total -> Side.B
-            else -> null
-        }
 
         var bestBy = when (root.str("best_line_by")?.uppercase()) {
             "A" -> Side.A
@@ -57,6 +53,38 @@ object VerdictParser {
         }
         if (bestLine.isEmpty()) bestBy = null
 
+        // The crowd only cheers a real attempt: nothing for a fouled or blank (all-zero) human.
+        val bonus = if (foul.includes(Side.B) || b.scores.total == 0) 0 else crowdBonus.coerceAtLeast(0)
+        val totalA = a.scores.total
+        val totalB = b.scores.total + bonus
+        var tieBreak = false
+        val winner = when {
+            foul == Foul.BOTH -> null
+            foul == Foul.A -> Side.B
+            foul == Foul.B -> Side.A
+            totalA > totalB -> Side.A
+            totalB > totalA -> Side.B
+            // Dead heat: nobody likes a draw. Favoured side, then the best line, then the sharper wit.
+            else -> (favour ?: bestBy ?: when {
+                a.scores.wit > b.scores.wit -> Side.A
+                b.scores.wit > a.scores.wit -> Side.B
+                else -> null
+            }).also { tieBreak = it != null }
+        }
+
+        val reactions = (root["reactions"] as? JsonArray).orEmpty().mapNotNull { el ->
+            val o = el as? JsonObject ?: return@mapNotNull null
+            val side = when (o.str("player")?.trim()?.uppercase()) {
+                "A" -> Side.A
+                "B" -> Side.B
+                else -> return@mapNotNull null
+            }
+            val round = (o["round"] as? JsonPrimitive)?.let { it.intOrNull ?: it.contentOrNull?.trim()?.toIntOrNull() } ?: return@mapNotNull null
+            val label = o.str("reaction")?.trim()?.take(MAX_REACTION).orEmpty()
+            // A fouled player's roasts are hidden, so no reaction for them either.
+            if (label.isEmpty() || foul.includes(side)) null else Reaction(side, round, label)
+        }.distinctBy { it.side to it.round }
+
         return Verdict(
             winner = winner,
             a = a,
@@ -66,7 +94,25 @@ object VerdictParser {
             bestLineBy = bestBy,
             foul = foul,
             foulReason = if (foul == Foul.NONE) "" else root.str("foul_reason").orEmpty().trim(),
+            titleA = if (foul.includes(Side.A)) "" else (root["a"] as? JsonObject)?.str("title")?.trim()?.take(MAX_TITLE).orEmpty(),
+            titleB = if (foul.includes(Side.B)) "" else (root["b"] as? JsonObject)?.str("title")?.trim()?.take(MAX_TITLE).orEmpty(),
+            reactions = reactions,
+            crowdBonus = bonus,
+            tieBreak = tieBreak,
         )
+    }
+
+    const val MAX_TITLE = 40
+    const val MAX_REACTION = 40
+
+    /** Reads {"ideas": ["...", ...]}: up to 3 short roast angles. */
+    fun parseIdeas(raw: String): List<String>? {
+        val root = runCatching { json.parseToJsonElement(stripFences(raw)).jsonObject }.getOrNull() ?: return null
+        return (root["ideas"] as? JsonArray).orEmpty()
+            .mapNotNull { (it as? JsonPrimitive)?.contentOrNull?.trim()?.take(140) }
+            .filter { it.isNotEmpty() }
+            .take(3)
+            .takeIf { it.isNotEmpty() }
     }
 
     /**

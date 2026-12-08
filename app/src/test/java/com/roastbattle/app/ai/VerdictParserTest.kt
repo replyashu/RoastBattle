@@ -37,9 +37,47 @@ class VerdictParserTest {
     }
 
     @Test
-    fun equalTotalsIsATie() {
+    fun equalTotalsGoToTheBestLineThenWit() {
         val same = """{"wit":5,"burn":5,"originality":5,"comeback":5,"comment":""}"""
-        assertEquals(null, VerdictParser.parse(json(a = same, b = same))!!.winner)
+        val v = VerdictParser.parse(json(a = same, b = same, bestBy = "B"))!!
+        assertEquals(Side.B, v.winner)
+        assertTrue(v.tieBreak)
+        // No best line and equal wit: a real tie.
+        assertEquals(null, VerdictParser.parse(json(a = same, b = same, bestBy = "NONE", best = ""))!!.winner)
+    }
+
+    @Test
+    fun crowdBonusAndFavourHelpTheHumanVsRoastbot() {
+        // A 26 vs B 18: a +6 bonus isn't enough, +10 is.
+        assertEquals(Side.A, VerdictParser.parse(json(), crowdBonus = 6, favour = Side.B)!!.winner)
+        val v = VerdictParser.parse(json(), crowdBonus = 10, favour = Side.B)!!
+        assertEquals(Side.B, v.winner)
+        assertEquals(10, v.crowdBonus)
+        assertEquals(28, v.total(Side.B))
+        // A dead heat after the bonus goes to the favoured human.
+        assertEquals(Side.B, VerdictParser.parse(json(), crowdBonus = 8, favour = Side.B)!!.winner)
+        // No bonus for a fouled human.
+        assertEquals(0, VerdictParser.parse(json(foul = "B"), crowdBonus = 10, favour = Side.B)!!.crowdBonus)
+    }
+
+    @Test
+    fun readsTitlesAndReactionsButNotForFouls() {
+        val raw = """{"a":{"wit":8,"burn":7,"originality":6,"comeback":5,"comment":"","title":"Pun Master"},
+            "b":{"wit":4,"burn":5,"originality":3,"comeback":6,"comment":"","title":"Mild Salsa"},
+            "foul":"B","best_line":"","best_line_by":"NONE","speech":"",
+            "reactions":[{"player":"A","round":1,"reaction":"🔥 Burnt!"},{"player":"B","round":1,"reaction":"😴 Mild"},{"player":"A","round":"2","reaction":"🎯 Bullseye"}]}"""
+        val v = VerdictParser.parse(raw)!!
+        assertEquals("Pun Master", v.titleA)
+        assertEquals("", v.titleB)
+        assertEquals("🔥 Burnt!", v.reaction(Side.A, 1))
+        assertEquals("🎯 Bullseye", v.reaction(Side.A, 2))
+        assertEquals(null, v.reaction(Side.B, 1))
+    }
+
+    @Test
+    fun parsesIdeas() {
+        assertEquals(listOf("one", "two", "three"), VerdictParser.parseIdeas("""{"ideas":["one"," two ","three","four"]}"""))
+        assertEquals(null, VerdictParser.parseIdeas("""{"ideas":[]}"""))
     }
 
     @Test

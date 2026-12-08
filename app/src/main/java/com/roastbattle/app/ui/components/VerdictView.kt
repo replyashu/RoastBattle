@@ -29,6 +29,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -68,6 +69,11 @@ fun VerdictView(
     modifier: Modifier = Modifier,
     /** Players whose roasts this viewer can report (the other player in a challenge; both for bystanders). */
     reportPlayers: List<Side> = emptyList(),
+    /** Offer "Appeal to Judge Masala" (1.4.0): called after the ad (or straight away for Pro). Null hides it. */
+    onAppeal: (() -> Unit)? = null,
+    appealing: Boolean = false,
+    /** Shown under the winner banner: rank-ups, daily challenge results. */
+    extra: @Composable () -> Unit = {},
 ) {
     val verdict = battle.verdict ?: return
     val context = LocalContext.current
@@ -77,7 +83,7 @@ fun VerdictView(
     // Report target: "A"/"B" for a player's roasts, Reports.TARGET_AI for the judge's words (Play's AI-content policy).
     var reportTarget by remember { mutableStateOf<String?>(null) }
     var reported by remember { mutableStateOf(false) }
-    LaunchedEffect(battle.id) { voice.say(verdict.speech, battle.language) }
+    LaunchedEffect(battle.id, verdict.appeal) { voice.say(verdict.speech, battle.language) }
 
     val mood = when {
         verdict.foul != Foul.NONE -> JudgeMood.SHOCKED
@@ -102,6 +108,20 @@ fun VerdictView(
             )
         }
 
+        // Appeal outcome (1.4.0).
+        verdict.appeal?.let { appeal ->
+            Text(
+                stringResource(if (appeal == com.roastbattle.app.battle.Appeal.GRANTED) R.string.appeal_granted else R.string.appeal_denied),
+                fontWeight = FontWeight.Bold,
+                color = if (appeal == com.roastbattle.app.battle.Appeal.GRANTED) Gold else MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+        if (verdict.tieBreak && winner != null) {
+            Text(stringResource(R.string.tie_break, battle.name(winner)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, textAlign = TextAlign.Center)
+        }
+        extra()
+
         if (verdict.foul != Foul.NONE) {
             Column(
                 Modifier
@@ -123,6 +143,8 @@ fun VerdictView(
                     scores = verdict.result(side).scores,
                     comment = verdict.result(side).comment,
                     isWinner = side == winner,
+                    title = verdict.title(side),
+                    bonus = if (side == Side.B) verdict.crowdBonus else 0,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -144,7 +166,12 @@ fun VerdictView(
 
         // The roasts.
         for (r in battle.roasts.sortedWith(compareBy({ it.round }, { it.side }))) {
-            RoastCard(name = battle.name(r.side), text = r.text, hidden = verdict.foul.includes(r.side))
+            RoastCard(name = battle.name(r.side), text = r.text, hidden = verdict.foul.includes(r.side), reaction = verdict.reaction(r.side, r.round))
+        }
+
+        // Lost (or tied)? Appeal once to a second judge, for one rewarded ad.
+        if (onAppeal != null && verdict.appeal == null) {
+            AppealCard(appealing = appealing, onAppeal = onAppeal)
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -208,7 +235,15 @@ fun ReportButton(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ScoreColumn(name: String, scores: Scores, comment: String, isWinner: Boolean, modifier: Modifier = Modifier) {
+private fun ScoreColumn(
+    name: String,
+    scores: Scores,
+    comment: String,
+    isWinner: Boolean,
+    modifier: Modifier = Modifier,
+    title: String = "",
+    bonus: Int = 0,
+) {
     Column(
         modifier
             .clip(RoundedCornerShape(16.dp))
@@ -217,7 +252,9 @@ private fun ScoreColumn(name: String, scores: Scores, comment: String, isWinner:
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(name, fontWeight = FontWeight.Bold, maxLines = 1, color = if (isWinner) Gold else MaterialTheme.colorScheme.onSurface)
+        if (title.isNotBlank()) Text("🏅 $title", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
         Text("${scores.total}/${Scores.MAX_TOTAL}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
+        if (bonus > 0) Text(stringResource(R.string.crowd_bonus, bonus), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Gold)
         ScoreBar(stringResource(R.string.score_wit), scores.wit)
         ScoreBar(stringResource(R.string.score_burn), scores.burn)
         ScoreBar(stringResource(R.string.score_originality), scores.originality)
@@ -248,5 +285,48 @@ private fun ScoreBar(label: String, value: Int) {
                     .background(MaterialTheme.colorScheme.primary),
             )
         }
+    }
+}
+
+/** "⚖️ Appeal to Judge Masala": one rewarded ad (Pro: free), then a second judge re-scores the battle. */
+@Composable
+private fun AppealCard(appealing: Boolean, onAppeal: () -> Unit) {
+    val context = LocalContext.current
+    val isPro by com.roastbattle.app.premium.Pro.active.collectAsState()
+    var message by remember { mutableStateOf<String?>(null) }
+    val noAd = stringResource(R.string.out_ad_failed)
+    LaunchedEffect(Unit) { if (!isPro) com.roastbattle.app.ads.RewardedAds.offerShown("appeal") }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(PanelHigh)
+            .padding(14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text("⚖️ " + stringResource(R.string.appeal_title), fontWeight = FontWeight.Bold, color = Gold, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.appeal_body), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+        if (appealing) {
+            Text(stringResource(R.string.appeal_judging), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
+        } else {
+            Button(
+                onClick = {
+                    if (isPro) {
+                        onAppeal()
+                        return@Button
+                    }
+                    val activity = context.findActivity()
+                    val shown = activity != null && com.roastbattle.app.ads.RewardedAds.show(
+                        activity,
+                        onReward = { onAppeal() },
+                        placement = "appeal",
+                    )
+                    message = if (shown) null else noAd
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text((if (isPro) "" else "▶ ") + stringResource(R.string.appeal_button), fontWeight = FontWeight.Bold) }
+        }
+        message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center) }
     }
 }

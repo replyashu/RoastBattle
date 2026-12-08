@@ -58,6 +58,36 @@ object BattleCodec {
         )
     }
 
+    /**
+     * 1.4.0 verdict extras (titles, reactions, crowd bonus, appeal). Kept on the phone only ("verdictX"), because
+     * firestore.rules allows exactly the fields of [verdictToMap] in a challenge.
+     */
+    fun verdictExtrasToMap(v: Verdict): Map<String, Any?> = mapOf(
+        "titleA" to v.titleA,
+        "titleB" to v.titleB,
+        "reactions" to v.reactions.map { mapOf("side" to it.side.name, "round" to it.round.toLong(), "label" to it.label) },
+        "crowdBonus" to v.crowdBonus.toLong(),
+        "tieBreak" to v.tieBreak,
+        "appeal" to v.appeal?.name,
+    )
+
+    fun withExtras(v: Verdict, m: Map<*, *>?): Verdict {
+        m ?: return v
+        return v.copy(
+            titleA = m["titleA"] as? String ?: "",
+            titleB = m["titleB"] as? String ?: "",
+            reactions = (m["reactions"] as? List<*>).orEmpty().mapNotNull { r ->
+                val rm = r as? Map<*, *> ?: return@mapNotNull null
+                val side = (rm["side"] as? String)?.let { runCatching { Side.valueOf(it) }.getOrNull() } ?: return@mapNotNull null
+                val label = rm["label"] as? String ?: return@mapNotNull null
+                Reaction(side, (rm["round"] as? Number)?.toInt() ?: 1, label)
+            },
+            crowdBonus = (m["crowdBonus"] as? Number)?.toInt() ?: 0,
+            tieBreak = m["tieBreak"] as? Boolean ?: false,
+            appeal = (m["appeal"] as? String)?.let { runCatching { Appeal.valueOf(it) }.getOrNull() },
+        )
+    }
+
     private fun playerToMap(p: PlayerResult): Map<String, Any> = mapOf(
         "wit" to p.scores.wit.toLong(),
         "burn" to p.scores.burn.toLong(),
@@ -97,7 +127,8 @@ object BattleCodec {
             nameA = m["nameA"] as? String ?: "?",
             nameB = m["nameB"] as? String ?: "",
             roasts = roasts,
-            verdict = verdictFromMap(m["verdict"] as? Map<*, *>),
+            verdict = verdictFromMap(m["verdict"] as? Map<*, *>)?.let { withExtras(it, m["verdictX"] as? Map<*, *>) },
+            theme = m["theme"] as? String,
             uidA = m["uidA"] as? String,
             uidB = m["uidB"] as? String,
             createdAt = (m["created"] as? Number)?.toLong() ?: 0L,

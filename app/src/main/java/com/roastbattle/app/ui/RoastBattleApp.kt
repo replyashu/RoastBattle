@@ -43,6 +43,7 @@ private object Routes {
     const val LOCAL = "local/{id}"
     const val PASS = "pass"
     const val AI = "ai"
+    const val AI_DAILY = "ai/daily"
     const val SETTINGS = "settings"
     const val GROUP = "group"
     const val GROUP_LOCAL = "grouplocal"
@@ -95,6 +96,7 @@ fun RoastBattleApp() {
                     onChallenge = { nav.navigate(Routes.challenge(null)) },
                     onPassPhone = { nav.navigate(Routes.PASS) },
                     onVsAi = { nav.navigate(Routes.AI) },
+                    onDaily = { nav.navigate(Routes.AI_DAILY) },
                     onOpenCode = { nav.navigate(Routes.battle(it)) },
                     onOpenLocal = { nav.navigate(Routes.local(it)) },
                     onSettings = { nav.navigate(Routes.SETTINGS) },
@@ -150,6 +152,7 @@ fun RoastBattleApp() {
             }
             composable(Routes.PASS) { PassPhoneScreen(onBack = { nav.popBackStack() }) }
             composable(Routes.AI) { VsAiScreen(onBack = { nav.popBackStack() }) }
+            composable(Routes.AI_DAILY) { VsAiScreen(onBack = { nav.popBackStack() }, daily = true) }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onBack = { nav.popBackStack() }, onRules = { nav.navigate(Routes.RULES_VIEW) })
             }

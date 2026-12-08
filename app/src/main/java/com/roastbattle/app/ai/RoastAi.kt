@@ -68,13 +68,24 @@ object RoastAi {
         SafetySetting(HarmCategory.DANGEROUS_CONTENT, HarmBlockThreshold.MEDIUM_AND_ABOVE),
     )
 
+    // "reason" comes first: the judge explains, then scores to match (more accurate verdicts, 1.4.0).
     private val playerSchema = Schema.obj(
         mapOf(
+            "reason" to Schema.string(),
             "wit" to Schema.integer(),
             "burn" to Schema.integer(),
             "originality" to Schema.integer(),
             "comeback" to Schema.integer(),
             "comment" to Schema.string(),
+            "title" to Schema.string(),
+        ),
+    )
+
+    private val reactionSchema = Schema.obj(
+        mapOf(
+            "player" to Schema.enumeration(listOf("A", "B")),
+            "round" to Schema.integer(),
+            "reaction" to Schema.string(),
         ),
     )
 
@@ -86,9 +97,12 @@ object RoastAi {
             "foul_reason" to Schema.string(),
             "best_line" to Schema.string(),
             "best_line_by" to Schema.enumeration(listOf("A", "B", "NONE")),
+            "reactions" to Schema.array(reactionSchema),
             "speech" to Schema.string(),
         ),
     )
+
+    private val ideasSchema = Schema.obj(mapOf("ideas" to Schema.array(Schema.string())))
 
     private val groupPlayerSchema = Schema.obj(
         mapOf(
@@ -118,8 +132,24 @@ object RoastAi {
 
     private val roastSchema = Schema.obj(mapOf("roast" to Schema.string()))
 
-    /** Judges a battle (any mode). */
-    suspend fun judge(context: Context, battle: Battle): AiResult<Verdict> = call(context, "judge") {
+    /**
+     * Points the crowd adds to the human against Roastbot (1.4.0). The judge alone kept giving Roastbot's polished
+     * lines the win; this makes close battles go to the human, more so on easier levels. Shown on the verdict.
+     */
+    fun crowdBonus(level: RoastbotLevel): Int = when (level) {
+        RoastbotLevel.EASY -> 10
+        RoastbotLevel.NORMAL -> 6
+        RoastbotLevel.SAVAGE -> 2
+    }
+
+    /**
+     * Judges a battle (any mode). [appeal]: re-judge by Judge Masala for [appeal]'s side, after the loser
+     * watched an ad; the result is marked GRANTED if the winner changed, else DENIED.
+     */
+    suspend fun judge(context: Context, battle: Battle, appeal: com.roastbattle.app.battle.Side? = null): AiResult<Verdict> = call(context, if (appeal == null) "judge" else "appeal") {
+        val vsAiLevel = if (battle.mode == Mode.VS_AI) battle.aiLevel ?: RoastbotLevel.NORMAL else null
+        val first = battle.verdict
+        val appealInfo = appeal?.let { Prompts.AppealInfo(battle.name(it), first?.winner?.let { w -> battle.name(w) }) }
         val model = ai.generativeModel(
             modelName = MODEL,
             generationConfig = generationConfig {
@@ -129,12 +159,36 @@ object RoastAi {
             },
             safetySettings = safety,
             systemInstruction = content {
-                val vsAi = if (battle.mode == Mode.VS_AI) battle.aiLevel ?: RoastbotLevel.NORMAL else null
-                text(Prompts.judgeSystem(battle.language, vsAi, com.roastbattle.app.season.Season.current()))
+                text(Prompts.judgeSystem(battle.language, vsAiLevel, com.roastbattle.app.season.Season.current(), appealInfo))
             },
         )
-        val text = model.generateContent(Prompts.judgeUser(battle)).text
-        text?.let { VerdictParser.parse(it) }
+        val text = model.generateContent(Prompts.judgeUser(battle.copy(verdict = null))).text
+        val bonus = vsAiLevel?.let { crowdBonus(it) } ?: 0
+        val favour = if (vsAiLevel != null) com.roastbattle.app.battle.Side.B else null
+        text?.let { VerdictParser.parse(it, bonus, favour) }?.let { v ->
+            if (appeal == null) v else v.copy(appeal = if (v.winner != first?.winner) com.roastbattle.app.battle.Appeal.GRANTED else com.roastbattle.app.battle.Appeal.DENIED)
+        }
+    }
+
+    /** Three quick roast angles for a stuck player (1.4.0). */
+    suspend fun ideas(
+        context: Context,
+        language: BattleLanguage,
+        opponent: String,
+        about: String,
+        theirLastRoast: String?,
+        theme: String?,
+    ): AiResult<List<String>> = call(context, "ideas") {
+        val model = ai.generativeModel(
+            modelName = MODEL,
+            generationConfig = generationConfig {
+                responseMimeType = "application/json"
+                responseSchema = ideasSchema
+            },
+            safetySettings = safety,
+            systemInstruction = content { text(Prompts.ideasSystem(language)) },
+        )
+        model.generateContent(Prompts.ideasUser(opponent, about, theirLastRoast, theme)).text?.let { VerdictParser.parseIdeas(it) }
     }
 
     /** Judges a group roast (3 to 6 players) in one call and ranks everyone. */
@@ -179,6 +233,7 @@ object RoastAi {
         theirLastRoast: String?,
         round: Int,
         level: RoastbotLevel = RoastbotLevel.NORMAL,
+        theme: String? = null,
     ): AiResult<String> = call(context, "ai_roast") {
         val model = ai.generativeModel(
             modelName = MODEL,
@@ -189,7 +244,7 @@ object RoastAi {
             safetySettings = safety,
             systemInstruction = content { text(Prompts.roasterSystem(language, level, com.roastbattle.app.season.Season.current())) },
         )
-        model.generateContent(Prompts.roasterUser(name, about, theirLastRoast, round)).text?.let { VerdictParser.parseRoast(it) }
+        model.generateContent(Prompts.roasterUser(name, about, theirLastRoast, round, theme)).text?.let { VerdictParser.parseRoast(it) }
     }
 
     private suspend fun <T> call(context: Context, kind: String, block: suspend () -> T?): AiResult<T> {

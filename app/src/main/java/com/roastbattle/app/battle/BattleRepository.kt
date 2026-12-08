@@ -136,7 +136,10 @@ object LocalBattles {
         val list = all(context).filterNot { it.id == battle.id }.toMutableList()
         list.add(0, battle)
         val arr = JSONArray()
-        list.take(MAX).forEach { arr.put(JSONObject(toJsonable(BattleCodec.toMap(it) + ("id" to it.id)))) }
+        list.take(MAX).forEach {
+            val local = mapOf("id" to it.id, "verdictX" to it.verdict?.let(BattleCodec::verdictExtrasToMap), "theme" to it.theme)
+            arr.put(JSONObject(toJsonable(BattleCodec.toMap(it) + local)))
+        }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, arr.toString()).apply()
     }
 

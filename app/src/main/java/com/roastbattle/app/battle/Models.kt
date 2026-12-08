@@ -48,6 +48,12 @@ data class Scores(val wit: Int, val burn: Int, val originality: Int, val comebac
 
 data class PlayerResult(val scores: Scores, val comment: String)
 
+/** The judge's one-line reaction to a single roast ("🔥 Burnt!"), shown under it on the verdict (1.4.0). */
+data class Reaction(val side: Side, val round: Int, val label: String)
+
+/** What a second judge (Judge Masala) decided when the loser appealed (1.4.0). */
+enum class Appeal { GRANTED, DENIED }
+
 /** Who broke the rules (a roast about religion, caste, bodies, etc.). */
 enum class Foul { NONE, A, B, BOTH;
 
@@ -69,8 +75,25 @@ data class Verdict(
     val bestLineBy: Side?,
     val foul: Foul,
     val foulReason: String,
+    /** A fun title each player earned in this battle ("Pun Master"), may be blank. */
+    val titleA: String = "",
+    val titleB: String = "",
+    val reactions: List<Reaction> = emptyList(),
+    /** Vs Roastbot: points the crowd adds to the human (side B), so people win close battles. */
+    val crowdBonus: Int = 0,
+    /** Equal totals were decided by the tie-break (best line, or the human vs Roastbot). */
+    val tieBreak: Boolean = false,
+    /** Set when this verdict came from an appeal. */
+    val appeal: Appeal? = null,
 ) {
     fun result(side: Side) = if (side == Side.A) a else b
+
+    fun title(side: Side) = if (side == Side.A) titleA else titleB
+
+    /** Score that decides the battle: the judge's total plus the crowd bonus for the human. */
+    fun total(side: Side): Int = result(side).scores.total + if (side == Side.B) crowdBonus else 0
+
+    fun reaction(side: Side, round: Int): String? = reactions.firstOrNull { it.side == side && it.round == round }?.label
 }
 
 /**
@@ -90,6 +113,8 @@ data class Battle(
     val createdAt: Long = System.currentTimeMillis(),
     /** Vs-AI only: how hard Roastbot played (the judge is told). Not stored. */
     val aiLevel: RoastbotLevel? = null,
+    /** Daily challenge theme ("Monday mornings"), told to Roastbot and the judge. Local battles only. */
+    val theme: String? = null,
 ) {
     fun name(side: Side) = if (side == Side.A) nameA else nameB
 
