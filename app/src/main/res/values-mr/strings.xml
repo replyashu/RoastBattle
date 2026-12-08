@@ -215,4 +215,10 @@
     <string name="topic_fashion">फॅशन सेन्स</string>
     <string name="topic_sports">खेळाचे चाहते</string>
     <string name="topic_holidays">सुट्टीचे प्लॅन</string>
+    <string name="promo_more_apps">आमचे आणखी फ्री ॲप्स</string>
+    <string name="promo_get">मिळवा</string>
+    <string name="promo_ballsort_body">रंगीत चेंडू ट्यूबमध्ये लावा. शांत आणि सवय लावणारं कोडं. फ्री.</string>
+    <string name="promo_railswitch_body">रूळ बदला आणि प्रत्येक ट्रेन घरी पोहोचवा. डोक्याला चालना देणारं कोडं. फ्री.</string>
+    <string name="promo_voicejot_body">बोलून नोट्स घ्या, स्वच्छ मजकूर आणि स्लाइड्स मिळवा. फ्री.</string>
+    <string name="promo_fareglobe_body">कोणत्याही शहरात प्रवासाआधी टॅक्सी भाडं तपासा. फ्री.</string>
 </resources>

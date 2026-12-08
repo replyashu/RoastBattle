@@ -215,4 +215,10 @@
     <string name="topic_fashion">फ़ैशन सेंस</string>
     <string name="topic_sports">खेल के दीवाने</string>
     <string name="topic_holidays">छुट्टी के प्लान</string>
+    <string name="promo_more_apps">हमारे और फ़्री ऐप्स</string>
+    <string name="promo_get">पाओ</string>
+    <string name="promo_ballsort_body">रंगीन बॉल्स को ट्यूब में सजाओ। आरामदायक और मज़ेदार पज़ल। फ़्री।</string>
+    <string name="promo_railswitch_body">पटरियाँ बदलो और हर ट्रेन को घर पहुँचाओ। दिमाग़ी पज़ल। फ़्री।</string>
+    <string name="promo_voicejot_body">बोलकर नोट्स बनाओ, साफ़ टेक्स्ट और स्लाइड्स पाओ। फ़्री।</string>
+    <string name="promo_fareglobe_body">सफ़र से पहले किसी भी शहर में टैक्सी का किराया जानो। फ़्री।</string>
 </resources>

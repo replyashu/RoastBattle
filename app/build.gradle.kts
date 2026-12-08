@@ -27,6 +27,10 @@ val admobAppId = (findProperty("roastbattle.admobAppId") as String?)?.trim().orE
     .ifEmpty { "ca-app-pub-3940256099942544~3347511713" }
 val admobRewardedId = (findProperty("roastbattle.admobRewardedId") as String?)?.trim().orEmpty()
     .ifEmpty { "ca-app-pub-3940256099942544/5224354917" }
+val admobInterstitialId = (findProperty("roastbattle.admobInterstitialId") as String?)?.trim().orEmpty()
+    .ifEmpty { "ca-app-pub-3940256099942544/1033173712" }
+val admobBannerId = (findProperty("roastbattle.admobBannerId") as String?)?.trim().orEmpty()
+    .ifEmpty { "ca-app-pub-3940256099942544/9214589741" }
 
 // Play Console > Monetize > Monetization setup > Licensing key, to check purchase signatures (optional).
 val playLicenseKey = (findProperty("roastbattle.playLicenseKey") as String?)?.trim().orEmpty()
@@ -39,7 +43,7 @@ android {
         applicationId = "com.roastbattle.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
+        versionCode = 7
         versionName = "1.4.0"
 
         buildConfigField("String", "LINK_HOST", "\"$linkHost\"")
@@ -47,6 +51,8 @@ android {
         manifestPlaceholders["linkHost"] = linkHost.ifEmpty { "links.invalid" }
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewardedId\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
         buildConfigField("String", "PLAY_LICENSE_KEY", "\"$playLicenseKey\"")
     }
 

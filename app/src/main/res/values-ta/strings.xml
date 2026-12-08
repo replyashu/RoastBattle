@@ -215,4 +215,10 @@
     <string name="topic_fashion">ஃபேஷன் உணர்வு</string>
     <string name="topic_sports">விளையாட்டு ரசிகர்கள்</string>
     <string name="topic_holidays">விடுமுறைத் திட்டங்கள்</string>
+    <string name="promo_more_apps">எங்கள் மேலும் இலவச ஆப்ஸ்</string>
+    <string name="promo_get">பெறுக</string>
+    <string name="promo_ballsort_body">வண்ணப் பந்துகளை குழாய்களில் வரிசைப்படுத்துங்கள். அமைதியான, அடிமையாக்கும் புதிர். இலவசம்.</string>
+    <string name="promo_railswitch_body">தண்டவாளங்களை மாற்றி ஒவ்வொரு ரயிலையும் வீட்டுக்குச் சேருங்கள். புத்திசாலிப் புதிர். இலவசம்.</string>
+    <string name="promo_voicejot_body">பேசி குறிப்புகள் எடுங்கள், தெளிவான உரையும் ஸ்லைடுகளும் பெறுங்கள். இலவசம்.</string>
+    <string name="promo_fareglobe_body">எந்த நகரத்திலும் பயணத்துக்கு முன் டாக்ஸி கட்டணத்தைப் பாருங்கள். இலவசம்.</string>
 </resources>

@@ -215,4 +215,10 @@
     <string name="topic_fashion">Le sens de la mode</string>
     <string name="topic_sports">Les fans de sport</string>
     <string name="topic_holidays">Les projets de vacances</string>
+    <string name="promo_more_apps">Nos autres applis gratuites</string>
+    <string name="promo_get">Obtenir</string>
+    <string name="promo_ballsort_body">Trie les boules colorées dans les tubes. Un puzzle relaxant et addictif. Gratuit.</string>
+    <string name="promo_railswitch_body">Change les aiguillages et ramène chaque train. Un puzzle malin. Gratuit.</string>
+    <string name="promo_voicejot_body">Dicte tes notes et obtiens un texte propre et des slides. Gratuit.</string>
+    <string name="promo_fareglobe_body">Vérifie le prix du taxi avant de monter, dans n\'importe quelle ville. Gratuit.</string>
 </resources>

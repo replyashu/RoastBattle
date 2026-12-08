@@ -215,4 +215,10 @@
     <string name="topic_fashion">ఫ్యాషన్ సెన్స్</string>
     <string name="topic_sports">క్రీడా అభిమానులు</string>
     <string name="topic_holidays">సెలవు ప్లాన్‌లు</string>
+    <string name="promo_more_apps">మా మరిన్ని ఉచిత యాప్‌లు</string>
+    <string name="promo_get">పొందండి</string>
+    <string name="promo_ballsort_body">రంగుల బంతులను ట్యూబుల్లో సర్దండి. ప్రశాంతమైన, వ్యసనంలా అయ్యే పజిల్. ఉచితం.</string>
+    <string name="promo_railswitch_body">పట్టాలు మార్చి ప్రతి రైలును ఇంటికి చేర్చండి. తెలివైన పజిల్. ఉచితం.</string>
+    <string name="promo_voicejot_body">మాట్లాడి నోట్స్ రాయండి, శుభ్రమైన టెక్స్ట్, స్లైడ్స్ పొందండి. ఉచితం.</string>
+    <string name="promo_fareglobe_body">ఏ నగరంలోనైనా ఎక్కే ముందే టాక్సీ ఛార్జీ తెలుసుకోండి. ఉచితం.</string>
 </resources>

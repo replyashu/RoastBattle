@@ -215,4 +215,10 @@
     <string name="topic_fashion">Чувство стиля</string>
     <string name="topic_sports">Спортивные фанаты</string>
     <string name="topic_holidays">Планы на отпуск</string>
+    <string name="promo_more_apps">Другие наши бесплатные приложения</string>
+    <string name="promo_get">Скачать</string>
+    <string name="promo_ballsort_body">Разложи цветные шарики по пробиркам. Спокойная и затягивающая головоломка. Бесплатно.</string>
+    <string name="promo_railswitch_body">Переключай стрелки и доведи каждый поезд до дома. Умная головоломка. Бесплатно.</string>
+    <string name="promo_voicejot_body">Надиктуй заметки и получи аккуратный текст и слайды. Бесплатно.</string>
+    <string name="promo_fareglobe_body">Узнай цену такси до поездки в любом городе. Бесплатно.</string>
 </resources>

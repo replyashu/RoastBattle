@@ -215,4 +215,10 @@
     <string name="topic_fashion">חוש אופנה</string>
     <string name="topic_sports">אוהדי ספורט</string>
     <string name="topic_holidays">תוכניות לחופשה</string>
+    <string name="promo_more_apps">עוד אפליקציות חינמיות שלנו</string>
+    <string name="promo_get">להורדה</string>
+    <string name="promo_ballsort_body">מיינו את הכדורים הצבעוניים למבחנות. פאזל רגוע וממכר. בחינם.</string>
+    <string name="promo_railswitch_body">החליפו מסילות והביאו כל רכבת הביתה. פאזל חכם. בחינם.</string>
+    <string name="promo_voicejot_body">הקליטו פתקים בקול וקבלו טקסט נקי ומצגת. בחינם.</string>
+    <string name="promo_fareglobe_body">בדקו את מחיר המונית לפני הנסיעה, בכל עיר. בחינם.</string>
 </resources>

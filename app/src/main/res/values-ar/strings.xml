@@ -215,4 +215,10 @@
     <string name="topic_fashion">الذوق في اللبس</string>
     <string name="topic_sports">مشجعو الرياضة</string>
     <string name="topic_holidays">خطط الإجازة</string>
+    <string name="promo_more_apps">تطبيقات مجانية أخرى منا</string>
+    <string name="promo_get">احصل عليه</string>
+    <string name="promo_ballsort_body">رتّب الكرات الملوّنة في الأنابيب. لغز هادئ وممتع. مجاني.</string>
+    <string name="promo_railswitch_body">حوّل المسارات وأوصل كل قطار إلى محطته. لغز ذكي. مجاني.</string>
+    <string name="promo_voicejot_body">سجّل ملاحظاتك بصوتك واحصل على نص وشرائح مرتبة. مجاني.</string>
+    <string name="promo_fareglobe_body">اعرف أجرة التاكسي قبل الركوب، في أي مدينة. مجاني.</string>
 </resources>

@@ -198,7 +198,8 @@ fun VerdictView(
             Text(stringResource(R.string.replay_judge))
         }
         BonusBattlesCard(placement = "verdict")
-        TalkStickerPromo()
+        CrossPromoCard(placement = "verdict")
+        com.roastbattle.app.ads.BannerAd()
         if (reported) {
             Text(stringResource(R.string.report_sent), color = MaterialTheme.colorScheme.secondary, textAlign = TextAlign.Center)
         } else {

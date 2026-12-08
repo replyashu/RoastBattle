@@ -72,7 +72,9 @@ class BattleGate internal constructor() {
     internal var pending by mutableStateOf<(() -> Unit)?>(null)
 
     fun start(context: Context, onAllowed: () -> Unit) {
-        if (Allowance.tryConsume(context)) onAllowed() else {
+        if (Allowance.tryConsume(context)) {
+            com.roastbattle.app.ads.InterstitialAds.beforeBattle(context.findActivity(), onAllowed)
+        } else {
             Telemetry.event("out_of_battles")
             pending = onAllowed
         }
@@ -285,31 +287,74 @@ fun BattlesLeft(modifier: Modifier = Modifier) {
 }
 
 /** Card under a verdict: "Make this roast talk" with TalkSticker. */
+/** Kept for older call sites: one rotating "more from us" card. */
 @Composable
-fun TalkStickerPromo() {
+fun TalkStickerPromo() = CrossPromoCard(placement = "verdict")
+
+/** One of the developer's other apps the player doesn't have yet, rotating per battle (1.4.0). */
+@Composable
+fun CrossPromoCard(placement: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val app = remember { CrossPromo.pick(context, (System.currentTimeMillis() / 60_000L).toInt()) } ?: return
+    LaunchedEffect(app.id) { com.roastbattle.app.telemetry.Telemetry.event("crosspromo_shown", "to" to app.id, "placement" to placement) }
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(Panel)
-            .clickable { CrossPromo.openTalkSticker(context) }
+            .clickable { CrossPromo.open(context, app, placement) }
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            Icons.Filled.Mic,
-            contentDescription = null,
-            tint = Color.White,
+        Text(
+            app.emoji,
+            style = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFFFF5A36))
-                .padding(8.dp)
-                .size(22.dp),
+                .background(Color(app.color))
+                .padding(horizontal = 10.dp, vertical = 6.dp),
         )
-        Column(Modifier.padding(start = 12.dp)) {
-            Text(stringResource(R.string.promo_talksticker_title), fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.promo_talksticker_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(Modifier.padding(start = 12.dp).weight(1f)) {
+            Text(app.name, fontWeight = FontWeight.Bold)
+            Text(stringResource(app.body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(stringResource(R.string.promo_get), color = Gold, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
+    }
+}
+
+/** "More free apps from us": every app the player doesn't have, in a scrolling row (Home, 1.4.0). */
+@Composable
+fun MoreAppsRow(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val apps = remember { CrossPromo.notInstalled(context) }
+    if (apps.isEmpty()) return
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.promo_more_apps), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(apps.size) { i ->
+                val app = apps[i]
+                Column(
+                    Modifier
+                        .width(150.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Panel)
+                        .clickable { CrossPromo.open(context, app, "home_row") }
+                        .padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(
+                        app.emoji,
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(app.color))
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                    )
+                    Text(app.name, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text(stringResource(app.body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3)
+                    Text(stringResource(R.string.promo_get), color = Gold, fontWeight = FontWeight.Bold)
+                }
+            }
         }
     }
 }

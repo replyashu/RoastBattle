@@ -215,4 +215,10 @@
     <string name="topic_fashion">El sentido de la moda</string>
     <string name="topic_sports">Los fanáticos del deporte</string>
     <string name="topic_holidays">Los planes de vacaciones</string>
+    <string name="promo_more_apps">Más apps gratis de nosotros</string>
+    <string name="promo_get">Obtener</string>
+    <string name="promo_ballsort_body">Ordena las bolas de colores en los tubos. Un puzzle relajante y adictivo. Gratis.</string>
+    <string name="promo_railswitch_body">Cambia las vías y lleva cada tren a casa. Un puzzle ingenioso. Gratis.</string>
+    <string name="promo_voicejot_body">Dicta tus notas y obtén texto limpio y diapositivas. Gratis.</string>
+    <string name="promo_fareglobe_body">Consulta la tarifa del taxi antes de subirte, en cualquier ciudad. Gratis.</string>
 </resources>

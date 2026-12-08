@@ -28,6 +28,11 @@ object RewardedAds {
     @Volatile private var ad: RewardedAd? = null
     @Volatile private var loading = false
 
+    /** Consent done and the SDK initialised: other formats (interstitial, banner) may request ads. */
+    private val _readyState = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val readyState: kotlinx.coroutines.flow.StateFlow<Boolean> = _readyState
+    val ready: Boolean get() = _readyState.value
+
     /** Call from the activity on start: asks for consent where needed, starts the SDK and preloads an ad. */
     fun prepare(activity: Activity) {
         val consent = UserMessagingPlatform.getConsentInformation(activity)
@@ -51,7 +56,13 @@ object RewardedAds {
 
     private fun start(context: Context) {
         if (!started.compareAndSet(false, true)) return
-        Thread { MobileAds.initialize(context) { load(context) } }.start()
+        Thread {
+            MobileAds.initialize(context) {
+                _readyState.value = true
+                load(context)
+                InterstitialAds.load(context)
+            }
+        }.start()
     }
 
     private fun load(context: Context) {

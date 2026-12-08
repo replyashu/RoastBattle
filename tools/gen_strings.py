@@ -370,6 +370,12 @@ for _name, _d in (("ar", AR), ("ru", RU), ("he", HE)):
 LOCALES = LOCALES + ["ar", "ru", "iw"]
 TABLE = {k: v + [AR[k], RU[k], HE[k]] for k, v in TABLE.items()}
 
+# Cross-promotion of the developer's other apps (1.4.0): all 14 columns in one file.
+from strings_promo import PROMO  # noqa: E402
+
+assert not set(PROMO) & set(TABLE), set(PROMO) & set(TABLE)
+TABLE.update(PROMO)
+
 # Same in every locale.
 UNTRANSLATABLE = {
     "app_name": "Roast Battle",

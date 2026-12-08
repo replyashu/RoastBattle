@@ -5,13 +5,19 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-    <!-- Rewarded ads (AdMob) use the advertising ID; Play Console > App content > Advertising ID: "Yes, ads". -->
+    <!-- Ads (AdMob) use the advertising ID; Play Console > App content > Advertising ID: "Yes, ads".
+         Declared explicitly: Play rejects the release if the merged manifest doesn't have it (1.4.0). -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <queries>
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
-        <!-- Cross-promotion: open TalkSticker if it's installed. -->
+        <!-- Cross-promotion: open the developer's other apps if they're installed (growth/CrossPromo.kt). -->
         <package android:name="com.talksticker.app" />
+        <package android:name="com.ashutosh.ballsort" />
+        <package android:name="com.ashutosh.railswitch" />
+        <package android:name="com.voicejot.app" />
+        <package android:name="com.fareglobe.app" />
         <!-- The judge reads verdicts with the phone's text-to-speech engine. -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />

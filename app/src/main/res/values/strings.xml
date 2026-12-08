@@ -217,4 +217,10 @@
     <string name="topic_fashion">Fashion sense</string>
     <string name="topic_sports">Sports fans</string>
     <string name="topic_holidays">Holiday plans</string>
+    <string name="promo_more_apps">More free apps from us</string>
+    <string name="promo_get">Get</string>
+    <string name="promo_ballsort_body">Sort the coloured balls into tubes. A calm, addictive puzzle. Free.</string>
+    <string name="promo_railswitch_body">Switch the tracks and get every train home. A clever puzzle. Free.</string>
+    <string name="promo_voicejot_body">Speak your notes and get clean text and slides. Free.</string>
+    <string name="promo_fareglobe_body">Check the taxi fare before you ride, in any city. Free.</string>
 </resources>

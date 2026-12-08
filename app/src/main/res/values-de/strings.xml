@@ -215,4 +215,10 @@
     <string name="topic_fashion">Modegeschmack</string>
     <string name="topic_sports">Sportfans</string>
     <string name="topic_holidays">Urlaubspläne</string>
+    <string name="promo_more_apps">Mehr kostenlose Apps von uns</string>
+    <string name="promo_get">Holen</string>
+    <string name="promo_ballsort_body">Sortiere die bunten Kugeln in Röhrchen. Ein entspannendes Rätsel mit Suchtfaktor. Gratis.</string>
+    <string name="promo_railswitch_body">Stell die Weichen und bring jeden Zug nach Hause. Ein cleveres Rätsel. Gratis.</string>
+    <string name="promo_voicejot_body">Sprich deine Notizen und erhalte sauberen Text und Folien. Gratis.</string>
+    <string name="promo_fareglobe_body">Prüfe den Taxipreis vor der Fahrt, in jeder Stadt. Gratis.</string>
 </resources>

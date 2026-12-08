@@ -194,6 +194,8 @@ fun HomeScreen(
                 HistoryRow(b, onClick = { if (b.mode == Mode.CHALLENGE) onOpenCode(b.id) else onOpenLocal(b.id) })
             }
         }
+        item(key = "more-apps") { com.roastbattle.app.ui.components.MoreAppsRow(Modifier.padding(top = 8.dp)) }
+        item(key = "banner") { com.roastbattle.app.ads.BannerAd() }
     }
     com.roastbattle.app.season.SeasonalEffects(season)
     }

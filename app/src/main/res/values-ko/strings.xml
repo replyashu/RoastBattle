@@ -215,4 +215,10 @@
     <string name="topic_fashion">패션 센스</string>
     <string name="topic_sports">스포츠 팬</string>
     <string name="topic_holidays">휴가 계획</string>
+    <string name="promo_more_apps">저희의 다른 무료 앱</string>
+    <string name="promo_get">받기</string>
+    <string name="promo_ballsort_body">색깔 공을 튜브에 정리하세요. 편안하고 중독성 있는 퍼즐. 무료.</string>
+    <string name="promo_railswitch_body">선로를 바꿔 모든 기차를 집으로 보내세요. 머리 쓰는 퍼즐. 무료.</string>
+    <string name="promo_voicejot_body">말로 메모하면 깔끔한 글과 슬라이드가 돼요. 무료.</string>
+    <string name="promo_fareglobe_body">어느 도시에서든 타기 전에 택시 요금을 확인하세요. 무료.</string>
 </resources>

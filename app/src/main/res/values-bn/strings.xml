@@ -215,4 +215,10 @@
     <string name="topic_fashion">ফ্যাশন সেন্স</string>
     <string name="topic_sports">খেলার পাগল ভক্ত</string>
     <string name="topic_holidays">ছুটির প্ল্যান</string>
+    <string name="promo_more_apps">আমাদের আরও ফ্রি অ্যাপ</string>
+    <string name="promo_get">নাও</string>
+    <string name="promo_ballsort_body">রঙিন বলগুলো টিউবে সাজাও। আরামের, নেশা ধরানো পাজল। ফ্রি।</string>
+    <string name="promo_railswitch_body">লাইন বদলে প্রতিটা ট্রেনকে ঘরে পৌঁছে দাও। বুদ্ধির পাজল। ফ্রি।</string>
+    <string name="promo_voicejot_body">বলে নোট নাও, পরিষ্কার লেখা আর স্লাইড পাও। ফ্রি।</string>
+    <string name="promo_fareglobe_body">যেকোনো শহরে ওঠার আগেই ট্যাক্সি ভাড়া জেনে নাও। ফ্রি।</string>
 </resources>
